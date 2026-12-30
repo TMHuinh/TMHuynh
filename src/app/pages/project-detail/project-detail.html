@@ -1,0 +1,89 @@
+@if (site.project(); as item) {
+  @let text = site.text();
+  @let content = text.PROJECTS_PAGE;
+  @let copy = text.PROJECTS[item.slug];
+  <article class="container inner-page case-study">
+    <div class="case-header">
+      <app-page-heading [title]="item.name" [description]="copy.summary" />
+      <div class="case-facts">
+        <dl>
+          <div><dt>{{ content.projectType }}</dt><dd>{{ content[item.kind] }}</dd></div>
+          <div><dt>{{ content.role }}</dt><dd>{{ item.role }}</dd></div>
+          <div><dt>{{ content.period }}</dt><dd><time [attr.datetime]="item.from">{{ month(item.from, site.language()) }}</time> –
+            <time [attr.datetime]="item.to">{{ month(item.to, site.language()) }}</time></dd></div>
+        </dl>
+        <div class="button-row case-actions">
+          <a class="button button-primary" [href]="item.demo">
+            {{ content.demo }}
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9m7-1v6H5V7h6"/></svg>
+          </a>
+          @for (repo of item.repositories; track repo.url) {
+            <a class="button button-outline" [href]="repo.url">
+              <span class="icon-github" aria-hidden="true"></span>
+              {{ content[repo.kind] }}
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+
+    @if (item.image) {
+      <figure class="case-image">
+        <div><img [src]="item.image" [alt]="copy.imageAlt" width="1120" height="630" decoding="async" fetchpriority="high"></div>
+        <figcaption>{{ copy.imageAlt }}</figcaption>
+      </figure>
+    }
+
+    <div class="case-columns">
+      <div class="case-copy">
+        <section class="case-section" id="objective">
+          <h2>{{ content.objective }}</h2>
+          <p>{{ copy.objective }}</p>
+        </section>
+        <section class="case-section contributions" id="contributions">
+          <h2>{{ content.contributions }}</h2>
+          <ul class="contribution-list">
+            @for (point of copy.contributions; track point; let index = $index) {
+              <li>
+                @if (copy.contributionTopics[index]; as topic) { <h3>{{ topic }}</h3> }
+                <p>{{ point }}</p>
+              </li>
+            }
+          </ul>
+        </section>
+        <section class="case-section" id="architecture">
+          <h2>{{ content.architecture }}</h2>
+          <p>{{ copy.architecture }}</p>
+        </section>
+      </div>
+
+      <aside class="case-aside">
+        <section>
+          <h2>{{ text.COMMON.stack }}</h2>
+          <app-tags [tags]="item.stack" [label]="text.COMMON.stack" />
+        </section>
+        <section>
+          <h2>{{ content.features }}</h2>
+          <ul class="bullet-list">
+            @for (feature of copy.features; track feature) { <li>{{ feature }}</li> }
+          </ul>
+        </section>
+      </aside>
+    </div>
+    @if (item.labelPreview; as preview) {
+      <section class="case-section case-gallery">
+        <h2>{{ content.screenshots }}</h2>
+        <figure class="case-image">
+          <div><img [src]="preview" alt="" width="1120" height="630" decoding="async" loading="lazy"></div>
+          <figcaption>{{ content.labelPreview }}</figcaption>
+        </figure>
+      </section>
+    }
+    <a class="button button-outline case-back" [routerLink]="site.url('projects')">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg>
+      {{ content.allProjects }}
+    </a>
+  </article>
+} @else {
+  <app-missing />
+}

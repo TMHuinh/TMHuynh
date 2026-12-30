@@ -1,0 +1,8 @@
+@let text = site.text();
+<div class="container inner-page">
+  <app-page-heading [title]="text.HEADER.nav.projects" [description]="text.SEO.descriptions.projects" />
+  <div class="project-grid">
+    @for (item of projects; track item.slug) { <app-project-card [project]="item" /> }
+  </div>
+  <app-contact-cta />
+</div>

@@ -1,0 +1,42 @@
+@let labels = site.text().HEADER;
+<header class="site-header" [class.is-scrolled]="scrolled()" (keydown.escape)="closeMenu()">
+  <div class="container header-inner">
+    <a id="site-home" class="brand" [routerLink]="site.url('home')">
+      <img src="/assets/brand/tmh-code-wordmark.svg" width="940" height="300" [alt]="'TMH Code · ' + labels.nav.home">
+    </a>
+    <nav #navigationMenu id="site-navigation" class="site-nav" [class.is-open]="open()" [attr.aria-label]="labels.primaryNav">
+      @for (item of navigation; track item) {
+        @if (item === 'education') {
+          <a [routerLink]="site.url('home')" fragment="education" routerLinkActive="active"
+            [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', fragment: 'exact', matrixParams: 'ignored' }"
+            ariaCurrentWhenActive="location">{{ site.text().ABOUT_PAGE.education }}</a>
+        } @else {
+          <a [routerLink]="site.url(item)" routerLinkActive="active" ariaCurrentWhenActive="page"
+            [routerLinkActiveOptions]="{ paths: item === 'projects' ? 'subset' : 'exact', queryParams: 'ignored', fragment: 'ignored', matrixParams: 'ignored' }">{{ labels.nav[item] }}</a>
+        }
+      }
+    </nav>
+    <div class="header-actions">
+      <div class="languages" role="group" [attr.aria-label]="labels.languageOptions" [class.is-english]="site.language() === 'en'">
+        @for (language of languages; track language) {
+          @let selected = language === site.language();
+          <a class="language" [routerLink]="site.localizedUrl(language)" [class.current]="selected"
+            [attr.hreflang]="language" [attr.aria-current]="selected ? 'true' : null"
+            [attr.aria-label]="selected ? null : language.toUpperCase() + ' · ' + labels.language"
+            queryParamsHandling="preserve" [preserveFragment]="true">{{ language.toUpperCase() }}</a>
+        }
+      </div>
+      <button class="icon-button theme-toggle" type="button" (click)="toggleTheme()"
+        [attr.aria-label]="labels.theme" [attr.aria-pressed]="dark()" [attr.title]="labels.theme">
+        <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
+        <svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 15A8 8 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg>
+      </button>
+      <button #menu class="icon-button menu-trigger" type="button" (click)="toggleMenu()"
+        [attr.aria-expanded]="open()" aria-controls="site-navigation" [attr.aria-label]="labels.menu">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

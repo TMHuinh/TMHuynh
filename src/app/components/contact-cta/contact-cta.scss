@@ -1,0 +1,15 @@
+@use 'mixins' as *;
+
+.contact-cta {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: .85rem 1.45rem; margin-block: .9rem var(--section-gap); padding: clamp(1rem, 3vw, 2rem);
+  background: var(--panel-bg); border: 1px solid var(--line); border-radius: var(--radius-lg);
+}
+:host-context(.inner-page) .contact-cta { margin-block: clamp(1.6rem, 4vw, 3rem) 0; }
+.cta-copy h2 { font-size: clamp(1.35rem, 2.45vw, 1.95rem); margin-bottom: .4rem; }
+.cta-copy p { max-width: 47ch; font-size: .91rem; }
+.cta-actions { min-width: 0; display: grid; justify-items: start; gap: .16rem; }
+
+@include below($mobile) {
+  .contact-cta { grid-template-columns: minmax(0, 1fr); }
+}

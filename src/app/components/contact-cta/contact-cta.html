@@ -1,0 +1,14 @@
+@let text = site.text();
+<section class="contact-cta">
+  <div class="cta-copy">
+    <h2>{{ text.CONTACT_PAGE.hello }}</h2>
+    <p>{{ text.CONTACT_PAGE.contactDescription }}</p>
+  </div>
+  <div class="cta-actions">
+    <div class="button-row">
+      <a class="button button-primary" [routerLink]="site.url('contact')">{{ text.CONTACT_PAGE.action }}</a>
+      <a class="button button-outline" [href]="profile.resume" download>{{ text.COMMON.resume }}</a>
+    </div>
+    <app-social-links />
+  </div>
+</section>

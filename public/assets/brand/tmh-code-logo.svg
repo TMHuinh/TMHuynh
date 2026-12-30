@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 180 894 894" width="1024" height="1024" role="img" aria-labelledby="title">
+  <title id="title">TMH Code – Huynh personal brand</title>
+  <g fill="#6176BC">
+    <path d="M298 240H340L394 294V580L538 724L466 800L394 728V960L340 1014H298L245 961V294Z"/>
+    <path d="M298 240H340L394 294V580L538 724L466 800L394 728V960L340 1014H298L245 961V294Z" transform="translate(1254 0) scale(-1 1)"/>
+  </g>
+  <path fill="#2563EB" d="M444 414H810Q829 414 829 433V480Q829 501 810 501H680V724H716L788 799L627 969L466 799L538 724H574V501H444Q425 501 425 480V433Q425 414 444 414Z"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M577 778L539 815L577 852"/>
+    <path d="M642 777L611 865"/>
+    <path d="M677 778L715 815L677 852"/>
+  </g>
+</svg>

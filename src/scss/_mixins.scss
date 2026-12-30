@@ -1,0 +1,12 @@
+$tablet: 60rem;
+$mobile: 43rem;
+
+@mixin below($width) {
+  @media (width <= $width) { @content; }
+}
+
+@mixin page-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}

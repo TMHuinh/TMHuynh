@@ -1,0 +1,20 @@
+@let text = site.text();
+<div class="container inner-page">
+  <app-page-heading [title]="text.HEADER.nav.skills" />
+  <div class="skills-grid">
+    @for (group of groups; track group.name) {
+      <section class="skill-group">
+        <h2>{{ text.SKILLS_PAGE.skillGroups[group.name] }}</h2>
+        <app-tags [tags]="group.items" [label]="text.SKILLS_PAGE.skillGroups[group.name]" appearance="skills" />
+      </section>
+    }
+    <section class="skill-group">
+      <h2>{{ text.SKILLS_PAGE.skillGroups.soft }}</h2>
+      <app-tags [tags]="text.SKILLS_PAGE.softSkills" [label]="text.SKILLS_PAGE.skillGroups.soft" />
+    </section>
+    <section class="skill-group">
+      <h2>{{ text.SKILLS_PAGE.skillGroups.languages }}</h2>
+      <p>{{ text.SKILLS_PAGE.englishLevel }}</p>
+    </section>
+  </div>
+</div>

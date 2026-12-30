@@ -1,0 +1,15 @@
+<ul class="tag-list" [class.stack]="appearance() === 'stack'" [class.skills]="appearance() === 'skills'" [attr.aria-label]="label() || null">
+  @for (tag of tags(); track tag) {
+    <li>
+      @if (appearance() !== 'compact') {
+        @if (logos[tag]; as logo) {
+          <img class="tag-icon" [src]="'/assets/tech/' + logo + '.svg'" [class.reverse-logo]="logo === 'express' || logo === 'github'"
+            alt="" width="20" height="20" loading="lazy" decoding="async">
+        } @else {
+          <svg class="tag-icon fallback-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-12-2 14"/></svg>
+        }
+      }
+      {{ tag }}
+    </li>
+  }
+</ul>

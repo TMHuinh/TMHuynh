@@ -1,0 +1,188 @@
+{
+  "HEADER": {
+    "nav": {
+      "home": "Trang chủ",
+      "about": "Giới thiệu",
+      "experience": "Kinh nghiệm",
+      "projects": "Dự án",
+      "skills": "Kỹ năng",
+      "contact": "Liên hệ"
+    },
+    "primaryNav": "Điều hướng chính",
+    "language": "Phiên bản tiếng Anh",
+    "languageOptions": "Ngôn ngữ trang",
+    "theme": "Chế độ tối",
+    "menu": "Menu"
+  },
+  "FOOTER": {
+    "rights": "Bảo lưu mọi quyền.",
+    "social": "Mạng xã hội",
+    "navigation": "Điều hướng chân trang",
+    "contactLinks": "Liên kết liên hệ",
+    "explore": "Khám phá",
+    "connect": "Kết nối",
+    "backToTop": "Về đầu trang"
+  },
+  "HOME": {
+    "greeting": "Xin chào, mình là",
+    "intro": "Sinh viên Kỹ thuật phần mềm với sáu tháng kinh nghiệm phát triển tính năng thương mại điện tử bằng Angular và TypeScript. Đã xây dựng ứng dụng full stack với Node.js, REST API và PostgreSQL.",
+    "selected": "Dự án nổi bật",
+    "work": "Kinh nghiệm làm việc",
+    "skillsAndLanguages": "Kỹ năng & Ngoại ngữ",
+    "technicalSkills": "Kỹ năng chuyên môn"
+  },
+  "ABOUT_PAGE": {
+    "career": "Định hướng nghề nghiệp",
+    "education": "Học vấn",
+    "scholarship": "Học bổng học tập",
+    "languages": "Ngoại ngữ",
+    "university": "Đại học Công nghiệp Thành phố Hồ Chí Minh (IUH)",
+    "major": "Kỹ thuật phần mềm",
+    "educationDates": "2022 – 03/2027 (dự kiến)",
+    "award": "Học kỳ 1, năm học 2023–2024",
+    "semesterGpa": "GPA học kỳ 3.6/4.0",
+    "biography": "Huynh học Kỹ thuật phần mềm tại IUH và có sáu tháng kinh nghiệm trong ngành, từ thực tập sinh đến Frontend Developer tại LaLoSolutions.",
+    "experience": "Huynh đã phát triển tính năng thương mại điện tử bằng Angular và TypeScript, đồng thời xây dựng các ứng dụng với Node.js, REST API và PostgreSQL.",
+    "goal": "Huynh hướng đến vị trí Full Stack Developer, tiếp tục phát triển khả năng xây dựng ứng dụng từ giao diện đến API và cơ sở dữ liệu."
+  },
+  "EXPERIENCE_PAGE": {
+    "progression": "Từ Frontend Developer Intern đến Frontend Developer tại LaLoSolutions",
+    "experience": {
+      "developer": {
+        "title": "Frontend Developer",
+        "points": [
+          "Phát triển tính năng Angular và TypeScript cho trang sản phẩm giới hạn, thanh toán và đặt cọc đơn đặt trước.",
+          "Triển khai bộ lọc dựa trên API, phân trang đánh giá phía máy chủ và danh mục nhà cung cấp.",
+          "Cải thiện luồng tùy chỉnh sản phẩm, điều hướng di động và giao diện đa ngôn ngữ."
+        ]
+      },
+      "intern": {
+        "title": "Frontend Developer Intern",
+        "points": [
+          "Phát triển giao diện thương mại điện tử với Angular và TypeScript, tích hợp REST API.",
+          "Sửa lỗi tính giá giỏ hàng, gọi API thanh toán và đồng bộ trạng thái component.",
+          "Triển khai đặt lại mật khẩu, chia sẻ lên mạng xã hội và cải thiện giao diện trên Safari/iOS."
+        ]
+      }
+    }
+  },
+  "PROJECTS_PAGE": {
+    "allProjects": "Tất cả dự án",
+    "detail": "Xem chi tiết",
+    "demo": "Live Demo",
+    "repository": "GitHub",
+    "frontend": "GitHub Frontend",
+    "backend": "GitHub Backend",
+    "team": "Đồ án tốt nghiệp nhóm",
+    "individual": "Dự án cá nhân",
+    "role": "Vai trò",
+    "period": "Thời gian",
+    "objective": "Mục tiêu",
+    "contributions": "Đóng góp cá nhân",
+    "features": "Chức năng của dự án",
+    "architecture": "Kiến trúc hệ thống",
+    "screenshots": "Hình ảnh giao diện",
+    "labelPreview": "Bản xem trước nhãn truy xuất nguồn gốc thủy sản",
+    "projectImage": "Hình ảnh dự án",
+    "projectType": "Loại dự án"
+  },
+  "SKILLS_PAGE": {
+    "skillGroups": {
+      "programming": "Ngôn ngữ lập trình",
+      "frontend": "Phát triển Frontend",
+      "backend": "Phát triển Backend",
+      "databases": "Cơ sở dữ liệu",
+      "tools": "Công cụ phát triển",
+      "devops": "DevOps và kiểm thử",
+      "soft": "Kỹ năng mềm",
+      "languages": "Ngoại ngữ"
+    },
+    "softSkills": [
+      "Giao tiếp",
+      "Tư duy phản biện",
+      "Giải quyết vấn đề",
+      "Làm việc nhóm",
+      "Tự học"
+    ],
+    "englishLevel": "Tiếng Anh · VSTEP B1"
+  },
+  "CONTACT_PAGE": {
+    "hello": "Cùng trao đổi về cơ hội Full Stack Developer",
+    "contactDescription": "Bạn có thể gửi email hoặc kết nối với Huynh trên LinkedIn.",
+    "city": "Vị trí",
+    "email": "Email",
+    "sendEmail": "Gửi email",
+    "copy": "Sao chép email",
+    "copied": "Đã sao chép địa chỉ email.",
+    "copyError": "Không thể sao chép tự động. Bạn có thể chọn địa chỉ email để sao chép.",
+    "action": "Liên hệ với Huynh"
+  },
+  "NOT_FOUND_PAGE": {
+    "missing": "Không tìm thấy trang",
+    "missingDescription": "Đường dẫn này có thể đã thay đổi hoặc trang đã được di chuyển.",
+    "homeLink": "Về trang chủ"
+  },
+  "COMMON": {
+    "resume": "Tải CV",
+    "skip": "Chuyển đến nội dung chính",
+    "breadcrumb": "Đường dẫn trang",
+    "location": "Thành phố Hồ Chí Minh, Việt Nam",
+    "stack": "Công nghệ"
+  },
+  "SEO": {
+    "descriptions": {
+      "home": "Portfolio của Trương Minh Huynh, Full Stack Developer tại Thành phố Hồ Chí Minh. Khám phá kinh nghiệm, dự án và kỹ năng.",
+      "about": "Học vấn, học bổng và định hướng phát triển Full Stack Developer của Trương Minh Huynh.",
+      "experience": "Hành trình từ thực tập sinh đến Frontend Developer tại LaLoSolutions.",
+      "projects": "Dự án về truy xuất nguồn gốc thủy sản và quản lý cửa hàng linh kiện điện tử.",
+      "skills": "Ngôn ngữ lập trình, công nghệ frontend, backend, cơ sở dữ liệu và công cụ phát triển.",
+      "contact": "Liên hệ Trương Minh Huynh qua email, GitHub hoặc LinkedIn."
+    }
+  },
+  "PROJECTS": {
+    "seafood-provenance-system": {
+      "summary": "Đồ án tốt nghiệp nhóm theo dõi nguồn gốc thủy sản từ cơ sở nuôi đến phân phối và tra cứu qua mã QR.",
+      "objective": "Liên kết hồ sơ nuôi, thu hoạch, vận chuyển và phân phối để người dùng có thể truy xuất nguồn gốc của lô thủy sản.",
+      "contributions": [
+        "Xây dựng quản lý tài khoản, xác thực, phân quyền theo vai trò và kiểm tra dữ liệu nhật ký nuôi.",
+        "Tích hợp xác minh bằng chứng blockchain, đối soát giao dịch và hàng đợi thử lại.",
+        "Xây dựng theo dõi vận chuyển, kiểm định, đóng gói, vòng đời mã QR và quy trình xuất nhãn PDF.",
+        "Thiết kế lại giao diện nhà phân phối và mã QR. Bổ sung thống kê sản xuất, báo cáo và hỏi đáp với Gemini AI."
+      ],
+      "features": [
+        "Nhật ký nuôi và lô thu hoạch",
+        "Theo dõi vận chuyển và kiểm định",
+        "Mã QR, tra cứu nguồn gốc và in nhãn"
+      ],
+      "architecture": "Frontend Vue giao tiếp với API Node.js/Express. Hệ thống dùng PostgreSQL trên Supabase để lưu dữ liệu nghiệp vụ, blockchain để xác minh bằng chứng và Docker để chạy các thành phần ứng dụng.",
+      "imageAlt": "Giao diện quản lý mã QR trong hệ thống truy xuất nguồn gốc thủy sản",
+      "contributionTopics": [
+        "Xác thực và phân quyền",
+        "Xác minh, đối soát và thử lại giao dịch",
+        "Vận chuyển, mã QR và nhãn PDF",
+        "Nhà phân phối, báo cáo và Gemini AI"
+      ]
+    },
+    "electronics-shop-management": {
+      "summary": "Website cá nhân bán linh kiện điện tử, gồm cửa hàng trực tuyến và chức năng quản lý sản phẩm, đơn hàng và doanh số.",
+      "objective": "Xây dựng luồng mua hàng và quản lý cửa hàng trong một ứng dụng thương mại điện tử full stack.",
+      "contributions": [
+        "Xây dựng cửa hàng React và backend Node.js/Express theo mô hình MVC và REST API.",
+        "Triển khai quản lý sản phẩm, giỏ hàng, đơn hàng, xác thực và thống kê doanh số.",
+        "Tích hợp Cloudinary lưu ảnh và SendGrid gửi email."
+      ],
+      "features": [
+        "Danh mục sản phẩm, giỏ hàng và đặt hàng",
+        "Quản lý sản phẩm, đơn hàng và thống kê bán hàng",
+        "Xác thực tài khoản và email"
+      ],
+      "architecture": "Frontend React gọi REST API. Backend Express dùng MVC, MongoDB lưu dữ liệu, Cloudinary lưu ảnh và SendGrid gửi email.",
+      "imageAlt": "Trang chủ cửa hàng linh kiện điện tử HuinhStore",
+      "contributionTopics": [
+        "Cửa hàng React và REST API",
+        "Quản lý hàng hóa và đơn hàng",
+        "Lưu ảnh và gửi email"
+      ]
+    }
+  }
+}

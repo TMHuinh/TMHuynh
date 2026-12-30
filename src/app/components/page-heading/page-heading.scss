@@ -1,0 +1,10 @@
+.page-heading { display: grid; gap: .55rem; padding-bottom: clamp(1.2rem, 2.75vw, 2rem); }
+.breadcrumb { margin-bottom: .15rem; color: var(--muted); font-size: .8rem; line-height: 1.45; }
+.breadcrumb ol { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .5rem; list-style: none; padding: 0; }
+.breadcrumb li { min-width: 0; overflow-wrap: anywhere; }
+.breadcrumb li + li::before { content: '/'; margin-right: .5rem; color: var(--muted); }
+.breadcrumb a { text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb [aria-current] { color: var(--ink); }
+h1 { max-width: 25ch; font-size: var(--page-title-size); }
+.lede { margin-top: .2rem; }

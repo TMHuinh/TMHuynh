@@ -1,0 +1,7 @@
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, figure, ol, ul, dl, dd { margin: 0; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+[hidden] { display: none; }

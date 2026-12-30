@@ -1,0 +1,30 @@
+@use 'scss/variables';
+@use 'scss/reset';
+@use 'scss/shared';
+@use 'scss/mixins' as *;
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.7 var(--font); transition: background-color var(--transition), color var(--transition); }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .23em; }
+a:hover { color: var(--accent); }
+button { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+
+h1, h2, h3 { line-height: 1.22; font-weight: 600; text-wrap: balance; }
+h1 { font-size: clamp(2.35rem, 4.7vw, 4.1rem); letter-spacing: -.048em; }
+h2 { font-size: clamp(1.65rem, 3vw, 2.4rem); letter-spacing: -.038em; }
+h3 { font-size: clamp(1.12rem, 1.8vw, 1.4rem); letter-spacing: -.022em; }
+p { color: var(--muted); }
+
+@include below($tablet) {
+  :root { --header-height: 4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  :root { --transition: 0ms; }
+}

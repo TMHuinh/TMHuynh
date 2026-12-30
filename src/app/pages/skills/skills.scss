@@ -1,0 +1,13 @@
+@use 'mixins' as *;
+
+.skills-grid { @include page-grid; align-items: start; }
+.skill-group {
+  min-width: 0; padding: clamp(1rem, 2vw, 1.4rem);
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+}
+.skill-group h2 { margin-bottom: .75rem; font-size: clamp(1.1rem, 1.8vw, 1.38rem); }
+.skill-group p { font-size: .91rem; }
+
+@include below($mobile) {
+  .skills-grid { grid-template-columns: minmax(0, 1fr); }
+}

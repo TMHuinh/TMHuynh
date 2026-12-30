@@ -1,0 +1,17 @@
+@let text = site.text();
+<ul class="social-links" [attr.aria-label]="includeEmail() ? text.FOOTER.contactLinks : text.FOOTER.social">
+  <li><a class="quiet-link" [href]="profile.github">
+    <span class="icon-github" aria-hidden="true"></span>
+    GitHub
+  </a></li>
+  <li><a class="quiet-link" [href]="profile.linkedin">
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M19.6 2H4.4A2.4 2.4 0 0 0 2 4.4v15.2A2.4 2.4 0 0 0 4.4 22h15.2a2.4 2.4 0 0 0 2.4-2.4V4.4A2.4 2.4 0 0 0 19.6 2ZM8.15 18.6H5.28V9.4h2.87Zm-1.44-10.5a1.66 1.66 0 1 1 0-3.32 1.66 1.66 0 0 1 0 3.32ZM18.7 18.6h-2.86v-4.47c0-1.07-.02-2.44-1.49-2.44-1.49 0-1.72 1.16-1.72 2.36v4.55H9.77V9.4h2.75v1.26h.04a3 3 0 0 1 2.71-1.49c2.9 0 3.43 1.9 3.43 4.38Z"/></svg>
+    LinkedIn
+  </a></li>
+  @if (includeEmail()) {
+    <li><a class="quiet-link" [href]="'mailto:' + profile.email">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      {{ text.CONTACT_PAGE.email }}
+    </a></li>
+  }
+</ul>

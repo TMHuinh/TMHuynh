@@ -1,0 +1,8 @@
+<section class="container inner-page missing-page">
+  <div class="missing-content">
+    <p class="error-code">404</p>
+    <h1>{{ site.text().NOT_FOUND_PAGE.missing }}</h1>
+    <p class="lede">{{ site.text().NOT_FOUND_PAGE.missingDescription }}</p>
+    <a class="button button-primary" [routerLink]="site.url('home')">{{ site.text().NOT_FOUND_PAGE.homeLink }}</a>
+  </div>
+</section>

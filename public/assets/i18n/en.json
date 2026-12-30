@@ -1,0 +1,188 @@
+{
+  "HEADER": {
+    "nav": {
+      "home": "Home",
+      "about": "About",
+      "experience": "Experience",
+      "projects": "Projects",
+      "skills": "Skills",
+      "contact": "Contact"
+    },
+    "primaryNav": "Main navigation",
+    "language": "Switch to Vietnamese",
+    "languageOptions": "Site language",
+    "theme": "Dark mode",
+    "menu": "Menu"
+  },
+  "FOOTER": {
+    "rights": "All rights reserved.",
+    "social": "Social profiles",
+    "navigation": "Footer navigation",
+    "contactLinks": "Contact links",
+    "explore": "Explore",
+    "connect": "Connect",
+    "backToTop": "Back to top"
+  },
+  "HOME": {
+    "greeting": "Hi, I’m",
+    "intro": "Software Engineering student with six months of experience building e-commerce features in Angular and TypeScript. Built full-stack applications with Node.js, REST APIs and PostgreSQL.",
+    "selected": "Selected projects",
+    "work": "Work experience",
+    "skillsAndLanguages": "Skills & Languages",
+    "technicalSkills": "Technical skills"
+  },
+  "ABOUT_PAGE": {
+    "career": "Career direction",
+    "education": "Education",
+    "scholarship": "Academic scholarship",
+    "languages": "Languages",
+    "university": "Industrial University of Ho Chi Minh City (IUH)",
+    "major": "Software Engineering",
+    "educationDates": "2022 – Mar 2027 (expected)",
+    "award": "Semester 1, 2023–2024",
+    "semesterGpa": "Semester GPA 3.6/4.0",
+    "biography": "Huynh studies Software Engineering at IUH and has six months of industry experience, progressing from intern to Frontend Developer at LaLoSolutions.",
+    "experience": "He built e-commerce features in Angular and TypeScript and developed applications with Node.js, REST APIs and PostgreSQL.",
+    "goal": "Huynh is pursuing a Full Stack Developer role and wants to keep building across the interface, API and database layers."
+  },
+  "EXPERIENCE_PAGE": {
+    "progression": "From Frontend Developer Intern to Frontend Developer at LaLoSolutions",
+    "experience": {
+      "developer": {
+        "title": "Frontend Developer",
+        "points": [
+          "Built Angular and TypeScript features for limited-product pages, checkout and pre-order deposits.",
+          "Implemented API-driven filters, server-side review pagination and a vendor directory.",
+          "Improved product customization workflows, mobile navigation and multilingual UI."
+        ]
+      },
+      "intern": {
+        "title": "Frontend Developer Intern",
+        "points": [
+          "Developed Angular and TypeScript interfaces and integrated e-commerce REST APIs.",
+          "Fixed cart pricing, checkout API calls and component state synchronization.",
+          "Implemented password reset and social sharing, and improved Safari/iOS responsiveness."
+        ]
+      }
+    }
+  },
+  "PROJECTS_PAGE": {
+    "allProjects": "All projects",
+    "detail": "View details",
+    "demo": "Live Demo",
+    "repository": "GitHub",
+    "frontend": "GitHub Frontend",
+    "backend": "GitHub Backend",
+    "team": "Team graduation project",
+    "individual": "Individual project",
+    "role": "Role",
+    "period": "Dates",
+    "objective": "Objective",
+    "contributions": "Personal contributions",
+    "features": "Project features",
+    "architecture": "System architecture",
+    "screenshots": "Interface screenshots",
+    "labelPreview": "Seafood provenance label preview",
+    "projectImage": "Project image",
+    "projectType": "Project type"
+  },
+  "SKILLS_PAGE": {
+    "skillGroups": {
+      "programming": "Programming languages",
+      "frontend": "Frontend development",
+      "backend": "Backend development",
+      "databases": "Databases",
+      "tools": "Development tools",
+      "devops": "DevOps and testing",
+      "soft": "Soft skills",
+      "languages": "Languages"
+    },
+    "softSkills": [
+      "Communication",
+      "Critical thinking",
+      "Problem-solving",
+      "Teamwork",
+      "Self-learning"
+    ],
+    "englishLevel": "English · VSTEP B1"
+  },
+  "CONTACT_PAGE": {
+    "hello": "Let’s talk about Full Stack Developer opportunities",
+    "contactDescription": "Reach Huynh by email or connect on LinkedIn.",
+    "city": "Location",
+    "email": "Email",
+    "sendEmail": "Send email",
+    "copy": "Copy email",
+    "copied": "Email address copied.",
+    "copyError": "Automatic copy is unavailable. Select the email address to copy it.",
+    "action": "Contact me"
+  },
+  "NOT_FOUND_PAGE": {
+    "missing": "Page not found",
+    "missingDescription": "The address may have changed or the page may have moved.",
+    "homeLink": "Back to home"
+  },
+  "COMMON": {
+    "resume": "Download CV",
+    "skip": "Skip to main content",
+    "breadcrumb": "Breadcrumb",
+    "location": "Ho Chi Minh City, Vietnam",
+    "stack": "Tech stack"
+  },
+  "SEO": {
+    "descriptions": {
+      "home": "Trương Minh Huynh, Full Stack Developer in Ho Chi Minh City. Explore his experience, projects, and skills.",
+      "about": "Education, academic scholarship and career direction of Trương Minh Huynh.",
+      "experience": "Career progression from frontend intern to Frontend Developer at LaLoSolutions.",
+      "projects": "Full-stack projects in seafood traceability and electronics store management.",
+      "skills": "Programming languages, frontend and backend technologies, databases and development tools.",
+      "contact": "Contact Trương Minh Huynh by email, GitHub or LinkedIn."
+    }
+  },
+  "PROJECTS": {
+    "seafood-provenance-system": {
+      "summary": "A team graduation project that tracks seafood from farms to distributors and exposes provenance through QR codes.",
+      "objective": "Connect farming, harvest, transport and distribution records so users can trace a seafood lot back to its source.",
+      "contributions": [
+        "Implemented account management, authentication, role-based access control and farming log validation.",
+        "Integrated blockchain proof verification, transaction reconciliation and retry queues.",
+        "Built transport tracking, inspection, packaging, QR lifecycle and PDF label workflows.",
+        "Redesigned the distributor and QR interfaces. Added production statistics, reports and Gemini AI Q&A."
+      ],
+      "features": [
+        "Farming logs and harvest lots",
+        "Transport tracking and inspection",
+        "QR codes, provenance lookup and label printing"
+      ],
+      "architecture": "The Vue frontend calls a Node.js/Express API. The system uses PostgreSQL on Supabase for operational records, blockchain for proof verification and Docker to run application components.",
+      "imageAlt": "Public seafood provenance lookup linked from a QR code",
+      "contributionTopics": [
+        "Authentication and role-based access",
+        "Proof verification, reconciliation and retries",
+        "Transport, QR traceability and PDF labels",
+        "Distributor tools, reporting and Gemini AI"
+      ]
+    },
+    "electronics-shop-management": {
+      "summary": "An individual electronics storefront with product and order management and sales reporting.",
+      "objective": "Build the shopping and store administration workflows of a full-stack e-commerce application.",
+      "contributions": [
+        "Built a React storefront and a Node.js/Express backend using MVC and REST APIs.",
+        "Implemented product management, cart, orders, authentication and sales statistics.",
+        "Integrated Cloudinary image storage and SendGrid email services."
+      ],
+      "features": [
+        "Product catalog, cart and checkout",
+        "Product and order management with sales reporting",
+        "Account authentication and email"
+      ],
+      "architecture": "The React frontend calls a REST API. The Express backend follows MVC and uses MongoDB for data, Cloudinary for images and SendGrid for email.",
+      "imageAlt": "HuinhStore electronics storefront homepage",
+      "contributionTopics": [
+        "React storefront and REST API",
+        "Product and order management",
+        "Image storage and email"
+      ]
+    }
+  }
+}

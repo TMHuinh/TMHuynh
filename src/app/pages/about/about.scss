@@ -1,0 +1,29 @@
+@use 'mixins' as *;
+
+.about-layout {
+  display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: start; gap: clamp(1.5rem, 5vw, 4rem);
+}
+.bio { max-width: 60ch; text-wrap: pretty; }
+.bio p:first-child { color: var(--ink); font-size: clamp(1.06rem, 1.65vw, 1.2rem); }
+.bio p + p { margin-top: .75rem; }
+.direction { margin-top: 1.65rem; }
+.direction h2, .about-skills h2, .academic-head h2 { font-size: clamp(1.15rem, 2vw, 1.4rem); }
+.direction h2, .about-skills h2 { margin-bottom: .55rem; }
+.about-skills { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1rem; margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.about-skills p { font-size: .9rem; }
+
+.academic { padding: clamp(1rem, 2.75vw, 1.65rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-bg); }
+.academic-head { display: flex; align-items: center; gap: .65rem; margin-bottom: 1.15rem; }
+.academic-head svg, .academic-location svg { flex: none; color: var(--accent); }
+.school h3, .academic-award h3 { margin-bottom: .3rem; font-size: 1.05rem; text-wrap: pretty; }
+.school p, .academic-award p, .academic-location { font-size: .88rem; }
+.school .eyebrow { margin-top: .35rem; font-size: .8rem; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.academic-award, .academic-location { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.semester-gpa { margin-top: .25rem; color: var(--ink); font-weight: 570; font-variant-numeric: tabular-nums; }
+.academic-location { display: flex; align-items: center; gap: .45rem; }
+
+@include below($mobile) {
+  .about-layout { grid-template-columns: minmax(0, 1fr); }
+  .about-skills { grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); }
+}

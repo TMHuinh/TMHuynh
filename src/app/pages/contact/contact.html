@@ -1,0 +1,41 @@
+@let text = site.text();
+<div class="container inner-page">
+  <app-page-heading [title]="text.HEADER.nav.contact" [description]="text.CONTACT_PAGE.hello" />
+  <div class="contact-layout">
+    <section class="contact-email">
+      <h2>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        {{ text.CONTACT_PAGE.email }}
+      </h2>
+      <a class="email-address" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+      <div class="button-row">
+        <a class="button button-primary" [href]="'mailto:' + profile.email">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          {{ text.CONTACT_PAGE.sendEmail }}
+        </a>
+        <button class="button button-outline" type="button" (click)="copyEmail()">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/></svg>
+          {{ text.CONTACT_PAGE.copy }}
+        </button>
+        <a class="button button-outline" [href]="profile.resume" download>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>
+          {{ text.COMMON.resume }}
+        </a>
+      </div>
+      <p class="copy-status" role="status">{{ status() ? text.CONTACT_PAGE[status()!] : '' }}</p>
+    </section>
+    <div class="contact-profile">
+      <section>
+        <h2>
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.25"/></svg>
+          {{ text.CONTACT_PAGE.city }}
+        </h2>
+        <p>{{ text.COMMON.location }}</p>
+      </section>
+      <section>
+        <h2>{{ text.FOOTER.social }}</h2>
+        <app-social-links />
+      </section>
+    </div>
+  </div>
+</div>

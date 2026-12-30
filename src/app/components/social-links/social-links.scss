@@ -1,0 +1,11 @@
+.social-links {
+  display: flex; align-items: center; justify-content: var(--social-align, start);
+  flex-wrap: wrap; gap: .1rem .2rem; padding: 0; list-style: none;
+}
+:host-context(.hero-profile) { --social-align: center; }
+
+:host(.footer-social) .social-links {
+  display: grid;
+  justify-items: start;
+  gap: var(--footer-row-gap);
+}

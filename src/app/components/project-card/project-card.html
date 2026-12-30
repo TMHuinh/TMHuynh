@@ -1,0 +1,42 @@
+@let item = project();
+@let text = site.text();
+@let copy = text.PROJECTS[item.slug];
+<article class="project-card">
+  <a class="project-media" [routerLink]="site.url('detail', item.slug)" [attr.aria-label]="text.PROJECTS_PAGE.detail + ' — ' + item.name">
+    @if (item.image) {
+      <img [src]="item.image" alt="" width="1120" height="630" loading="lazy" decoding="async">
+    }
+  </a>
+  <div class="project-body">
+    @if (headingLevel() === 3) {
+      <h3><a [routerLink]="site.url('detail', item.slug)">{{ item.name }}</a></h3>
+    } @else {
+      <h2><a [routerLink]="site.url('detail', item.slug)">{{ item.name }}</a></h2>
+    }
+    <p class="project-meta">
+      <span>{{ text.PROJECTS_PAGE[item.kind] }}</span>
+      <span class="project-dates"><time [attr.datetime]="item.from">{{ month(item.from, site.language()) }}</time> –
+        <time [attr.datetime]="item.to">{{ month(item.to, site.language()) }}</time></span>
+    </p>
+    <p class="project-summary">{{ copy.summary }}</p>
+    <app-tags [tags]="item.stack" [label]="text.COMMON.stack" />
+    <div class="project-links">
+      <a class="button button-outline project-detail" [routerLink]="site.url('detail', item.slug)">
+        {{ text.PROJECTS_PAGE.detail }}
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+      </a>
+      <div class="project-external">
+        @for (repo of item.repositories; track repo.url) {
+          <a class="quiet-link" [href]="repo.url">
+            <span class="icon-github" aria-hidden="true"></span>
+            {{ text.PROJECTS_PAGE[repo.kind] }}
+          </a>
+        }
+        <a class="quiet-link" [href]="item.demo">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9m7-1v6H5V7h6"/></svg>
+          {{ text.PROJECTS_PAGE.demo }}
+        </a>
+      </div>
+    </div>
+  </div>
+</article>
