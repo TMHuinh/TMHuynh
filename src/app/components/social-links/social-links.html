@@ -1,5 +1,5 @@
 @let text = site.text();
-<ul class="social-links" [attr.aria-label]="includeEmail() ? text.FOOTER.contactLinks : text.FOOTER.social">
+<ul class="social-links" role="list" [attr.aria-label]="includeEmail() ? text.FOOTER.contactLinks : text.FOOTER.social">
   <li><a class="quiet-link" [href]="profile.github">
     <span class="icon-github" aria-hidden="true"></span>
     GitHub

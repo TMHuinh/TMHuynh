@@ -9,7 +9,7 @@ describe('Skills', () => {
     await fixture.whenStable();
     const element: HTMLElement = fixture.nativeElement;
 
-    expect(element.querySelectorAll('.skills-grid > section')).toHaveLength(8);
+    expect(element.querySelectorAll('.skills-grid > section')).toHaveLength(9);
     expect(element.textContent).toContain('VSTEP B1');
   });
 });

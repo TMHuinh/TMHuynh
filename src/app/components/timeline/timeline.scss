@@ -1,29 +1,117 @@
-.career-employer { display: flex; align-items: center; gap: .85rem; margin-bottom: 1.25rem; }
-.career-icon {
-  display: grid; place-items: center; flex: none; width: 2.75rem; aspect-ratio: 1;
-  border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--panel-bg); color: var(--accent);
+@use 'mixins' as *;
+
+:host { display: block; }
+
+.career {
+  display: grid;
+  grid-template-columns: minmax(10rem, .8fr) minmax(0, 2.5fr);
+  align-items: start;
+  gap: .5rem clamp(1rem, 4vw, 3.5rem);
 }
-.career-employer a { font-size: clamp(1.2rem, 2.3vw, 1.45rem); font-weight: 620; letter-spacing: -.025em; text-decoration: none; }
-.timeline { list-style: none; padding: 0; margin-inline-start: 1.375rem; }
-.timeline-item { position: relative; padding-inline-start: clamp(1.45rem, 3vw, 2rem); }
-.timeline-item + .timeline-item { margin-top: 1.7rem; }
-.timeline-item::before {
-  content: ''; position: absolute; z-index: 1; inset: .5rem auto auto 0;
-  width: .55rem; height: .55rem; translate: -50% 0; border-radius: 50%;
-  background: var(--bg); border: 2px solid var(--accent);
+
+.career-employer {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  min-width: 0;
 }
-.timeline-item + .timeline-item::before { border-color: var(--muted); }
+
+.career-icon { background-color: var(--panel-bg); }
+
+.career-employer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.2rem, 2.3vw, 1.45rem);
+  font-weight: 620;
+  letter-spacing: -.025em;
+  text-decoration-color: var(--rule);
+}
+
+.career-employer a:hover { text-decoration-color: currentColor; }
+
+.timeline { list-style: none; padding: 0; margin-inline: .45rem 0; }
+.timeline-item { position: relative; padding-inline-start: clamp(1.25rem, 3vw, 2rem); }
+.timeline-item + .timeline-item { margin-top: 1rem; }
+
+.timeline-item::before,
 .timeline-item:not(:last-child)::after {
-  content: ''; position: absolute; inset: .75rem auto -2.25rem 0;
-  width: 1px; translate: -50% 0; background: var(--line);
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  translate: -50% 0;
 }
-.timeline-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem .85rem; }
-.timeline-heading :is(h2, h3) { font-size: clamp(1.05rem, 2vw, 1.3rem); text-wrap: wrap; }
+
+.timeline-item::before {
+  z-index: 1;
+  inset-block-start: 1.5rem;
+  width: .75rem;
+  height: .75rem;
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.timeline-item:first-child::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.timeline-item:not(:last-child)::after {
+  inset-block: 1.875rem -2.875rem;
+  width: 1px;
+  background: var(--rule);
+}
+
+.timeline-card {
+  padding: clamp(1rem, 2.8vw, 1.75rem);
+  box-shadow: var(--shadow);
+}
+
+.timeline-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .6rem 1rem;
+}
+
+.timeline-heading :is(h2, h3) {
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 680;
+  letter-spacing: -.022em;
+  text-wrap: wrap;
+}
+
 .timeline-date {
-  display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .35rem; padding: .18rem .5rem;
-  border-radius: .35rem; background: var(--panel-bg); font-size: .8rem; font-variant-numeric: tabular-nums;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .15rem .35rem;
+  padding: .18rem .5rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  background: var(--panel-bg);
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
 }
+
 .timeline-date svg { flex: none; }
-.timeline .bullet-list { max-width: 81ch; margin-top: .55rem; font-size: .94rem; }
+.timeline .bullet-list { max-width: var(--content-measure); margin-top: .85rem; font-size: .94rem; }
 .timeline .bullet-list li + li { margin-top: .35rem; }
+.timeline .bullet-list li::marker { color: var(--accent); }
 .timeline app-tags { display: block; margin-top: .75rem; }
+
+@include below($mobile) {
+  .career { grid-template-columns: minmax(0, 1fr); gap: 1.15rem; }
+  .timeline { margin-inline-start: 1.375rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-visible .timeline-card {
+    --reveal-opacity: .35;
+    --reveal-distance: .65rem;
+    animation: reveal var(--motion-reveal) var(--ease-out) both;
+  }
+}

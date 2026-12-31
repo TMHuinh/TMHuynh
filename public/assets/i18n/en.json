@@ -28,8 +28,7 @@
     "intro": "Software Engineering student with six months of experience building e-commerce features in Angular and TypeScript. Built full-stack applications with Node.js, REST APIs and PostgreSQL.",
     "selected": "Selected projects",
     "work": "Work experience",
-    "skillsAndLanguages": "Skills & Languages",
-    "technicalSkills": "Technical skills"
+    "skillsAndLanguages": "Skills & Languages"
   },
   "ABOUT_PAGE": {
     "career": "Career direction",
@@ -94,6 +93,8 @@
       "databases": "Databases",
       "tools": "Development tools",
       "devops": "DevOps and testing",
+      "devopsOnly": "DevOps",
+      "testing": "Testing",
       "soft": "Soft skills",
       "languages": "Languages"
     },
@@ -113,6 +114,7 @@
     "email": "Email",
     "sendEmail": "Send email",
     "copy": "Copy email",
+    "copying": "Copying email…",
     "copied": "Email address copied.",
     "copyError": "Automatic copy is unavailable. Select the email address to copy it.",
     "action": "Contact me"

@@ -1,8 +1,25 @@
 .social-links {
-  display: flex; align-items: center; justify-content: var(--social-align, start);
-  flex-wrap: wrap; gap: .1rem .2rem; padding: 0; list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .1rem .2rem;
+  padding: 0;
+  list-style: none;
 }
-:host-context(.hero-profile) { --social-align: center; }
+
+:host(.social-pills) .social-links { gap: .5rem; }
+:host-context(.hero-profile) .social-links { justify-content: center; }
+
+:host(.social-pills) .quiet-link {
+  padding-inline: .75rem;
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+}
+
+:host(.social-pills) .quiet-link:hover {
+  border-color: var(--rule);
+  background-color: var(--accent-soft);
+}
 
 :host(.footer-social) .social-links {
   display: grid;

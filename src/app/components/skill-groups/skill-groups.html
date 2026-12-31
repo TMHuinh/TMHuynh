@@ -1,0 +1,13 @@
+<div class="skills-grid" [class.personal-skills]="personalOnly()" [class.skill-catalog]="!personalOnly() && !combineTesting()">
+  @for (group of groups(); track group.name) {
+    <section class="skills-panel">
+      @if (headingLevel() === 3) { <h3>{{ group.label }}</h3> }
+      @else { <h2>{{ group.label }}</h2> }
+      @if (group.name === 'languages') {
+        <p>{{ group.description }}</p>
+      } @else {
+        <app-tags [tags]="group.tags" [label]="group.label" [appearance]="group.appearance" />
+      }
+    </section>
+  }
+</div>

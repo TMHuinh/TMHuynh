@@ -3,9 +3,9 @@
   @let content = text.PROJECTS_PAGE;
   @let copy = text.PROJECTS[item.slug];
   <article class="container inner-page case-study">
-    <div class="case-header">
-      <app-page-heading [title]="item.name" [description]="copy.summary" />
-      <div class="case-facts">
+    <app-page-heading [title]="item.name" [description]="copy.summary" />
+    <div class="case-overview" [class.has-image]="!!item.image">
+      <div class="surface-card case-facts">
         <dl>
           <div><dt>{{ content.projectType }}</dt><dd>{{ content[item.kind] }}</dd></div>
           <div><dt>{{ content.role }}</dt><dd>{{ item.role }}</dd></div>
@@ -25,26 +25,25 @@
           }
         </div>
       </div>
+      @if (item.image; as screenshot) {
+        <figure class="surface-card case-image">
+          <div class="media-mat"><img [src]="screenshot" [alt]="copy.imageAlt" width="1120" height="630" decoding="async" fetchpriority="high"></div>
+          <figcaption class="caption">{{ copy.imageAlt }}</figcaption>
+        </figure>
+      }
     </div>
-
-    @if (item.image) {
-      <figure class="case-image">
-        <div><img [src]="item.image" [alt]="copy.imageAlt" width="1120" height="630" decoding="async" fetchpriority="high"></div>
-        <figcaption>{{ copy.imageAlt }}</figcaption>
-      </figure>
-    }
 
     <div class="case-columns">
       <div class="case-copy">
         <section class="case-section" id="objective">
-          <h2>{{ content.objective }}</h2>
+          <h2 class="section-heading">{{ content.objective }}</h2>
           <p>{{ copy.objective }}</p>
         </section>
         <section class="case-section contributions" id="contributions">
-          <h2>{{ content.contributions }}</h2>
-          <ul class="contribution-list">
+          <h2 class="section-heading">{{ content.contributions }}</h2>
+          <ul class="contribution-list" role="list">
             @for (point of copy.contributions; track point; let index = $index) {
-              <li>
+              <li class="surface-card">
                 @if (copy.contributionTopics[index]; as topic) { <h3>{{ topic }}</h3> }
                 <p>{{ point }}</p>
               </li>
@@ -52,15 +51,15 @@
           </ul>
         </section>
         <section class="case-section" id="architecture">
-          <h2>{{ content.architecture }}</h2>
+          <h2 class="section-heading">{{ content.architecture }}</h2>
           <p>{{ copy.architecture }}</p>
         </section>
       </div>
 
-      <aside class="case-aside">
+      <aside class="surface-card case-aside">
         <section>
           <h2>{{ text.COMMON.stack }}</h2>
-          <app-tags [tags]="item.stack" [label]="text.COMMON.stack" />
+          <app-tags [tags]="item.stack" [label]="text.COMMON.stack" appearance="skills" />
         </section>
         <section>
           <h2>{{ content.features }}</h2>
@@ -72,10 +71,10 @@
     </div>
     @if (item.labelPreview; as preview) {
       <section class="case-section case-gallery">
-        <h2>{{ content.screenshots }}</h2>
-        <figure class="case-image">
-          <div><img [src]="preview" alt="" width="1120" height="630" decoding="async" loading="lazy"></div>
-          <figcaption>{{ content.labelPreview }}</figcaption>
+        <h2 class="section-heading">{{ content.screenshots }}</h2>
+        <figure class="surface-card case-image">
+          <div class="media-mat"><img [src]="preview" alt="" width="1120" height="630" decoding="async" loading="lazy"></div>
+          <figcaption class="caption">{{ content.labelPreview }}</figcaption>
         </figure>
       </section>
     }

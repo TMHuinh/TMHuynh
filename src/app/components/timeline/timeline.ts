@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, input } from '@angular/core';
 import { formatMonth } from '../../core/dates';
 import { experience, profile } from '../../core/profile';
 import { SiteService } from '../../services/site.service';
@@ -12,9 +12,31 @@ import { Tags } from '../tags/tags';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Timeline {
-  readonly compact = input(false);
+  readonly headingLevel = input<2 | 3>(2);
   protected readonly site = inject(SiteService);
   protected readonly experience = experience;
   protected readonly profile = profile;
   protected readonly month = formatMonth;
+
+  constructor() {
+    const { nativeElement } = inject<ElementRef<HTMLElement>>(ElementRef);
+    const destroy = inject(DestroyRef);
+
+    afterNextRender({
+      read: () => {
+        if (typeof IntersectionObserver === 'undefined') return;
+
+        const observer = new IntersectionObserver(entries => {
+          for (const { isIntersecting, target } of entries) {
+            if (!isIntersecting) continue;
+            target.classList.add('is-visible');
+            observer.unobserve(target);
+          }
+        }, { rootMargin: '0px 0px -40px' });
+
+        nativeElement.querySelectorAll('.timeline-item').forEach(item => observer.observe(item));
+        destroy.onDestroy(() => observer.disconnect());
+      },
+    });
+  }
 }

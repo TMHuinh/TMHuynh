@@ -15,11 +15,12 @@ import { SocialLinks } from '../../components/social-links/social-links';
 export class Contact {
   protected readonly profile = profile;
   protected readonly site = inject(SiteService);
-  protected readonly status = signal<'copied' | 'copyError' | null>(null);
+  protected readonly status = signal<'copying' | 'copied' | 'copyError' | null>(null);
   private readonly document = inject(DOCUMENT);
 
   protected async copyEmail(): Promise<void> {
-    this.status.set(null);
+    if (this.status() === 'copying') return;
+    this.status.set('copying');
     try {
       const clipboard = this.document.defaultView?.navigator.clipboard;
       if (!clipboard) {

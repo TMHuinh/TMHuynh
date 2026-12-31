@@ -1,15 +1,28 @@
 @use 'mixins' as *;
 
-.contact-cta {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
-  gap: .85rem 1.45rem; margin-block: .9rem var(--section-gap); padding: clamp(1rem, 3vw, 2rem);
-  background: var(--panel-bg); border: 1px solid var(--line); border-radius: var(--radius-lg);
-}
-:host-context(.inner-page) .contact-cta { margin-block: clamp(1.6rem, 4vw, 3rem) 0; }
-.cta-copy h2 { font-size: clamp(1.35rem, 2.45vw, 1.95rem); margin-bottom: .4rem; }
-.cta-copy p { max-width: 47ch; font-size: .91rem; }
-.cta-actions { min-width: 0; display: grid; justify-items: start; gap: .16rem; }
+:host { display: block; }
+:host-context(.inner-page) { margin-block-start: var(--section-gap); }
 
-@include below($mobile) {
+.contact-cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  border-color: var(--accent-border);
+  background: radial-gradient(ellipse at 100% 0%, var(--accent-soft), transparent 70%), var(--panel-bg);
+}
+
+.cta-copy h2 {
+  max-width: 24ch;
+  font-size: clamp(1.65rem, 3.25vw, 2.65rem);
+  letter-spacing: -.04em;
+  text-wrap: pretty;
+}
+
+.cta-copy p { margin-top: .65rem; max-width: 47ch; }
+.cta-actions { min-width: 0; display: grid; justify-items: start; gap: .75rem; }
+
+@include below($tablet) {
   .contact-cta { grid-template-columns: minmax(0, 1fr); }
 }

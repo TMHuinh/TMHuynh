@@ -2,7 +2,8 @@
 
 .site-footer {
   border-top: 1px solid var(--line);
-  background: var(--panel-bg);
+  background-color: var(--panel-bg);
+  transition: background-color var(--transition), border-color var(--transition);
 }
 
 .footer-main {
@@ -32,7 +33,7 @@
 .footer-heading {
   display: flex;
   align-items: center;
-  font-size: .875rem;
+  font-size: var(--caption-size);
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: 0;

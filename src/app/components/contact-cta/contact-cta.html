@@ -1,14 +1,17 @@
 @let text = site.text();
-<section class="contact-cta">
+<section class="surface-card contact-cta">
   <div class="cta-copy">
     <h2>{{ text.CONTACT_PAGE.hello }}</h2>
-    <p>{{ text.CONTACT_PAGE.contactDescription }}</p>
+    @if (!compact()) {
+      <p>{{ text.CONTACT_PAGE.contactDescription }}</p>
+    }
   </div>
   <div class="cta-actions">
     <div class="button-row">
       <a class="button button-primary" [routerLink]="site.url('contact')">{{ text.CONTACT_PAGE.action }}</a>
+      <a class="button button-outline" [href]="'mailto:' + profile.email">{{ text.CONTACT_PAGE.sendEmail }}</a>
       <a class="button button-outline" [href]="profile.resume" download>{{ text.COMMON.resume }}</a>
     </div>
-    <app-social-links />
+    @if (!compact()) { <app-social-links class="social-pills" /> }
   </div>
 </section>

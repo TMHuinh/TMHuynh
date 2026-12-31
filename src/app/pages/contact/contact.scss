@@ -1,24 +1,50 @@
 @use 'mixins' as *;
 
 .contact-layout {
-  max-width: 62rem; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: var(--grid-gap); align-items: start;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--grid-gap);
 }
+
 .contact-email {
-  min-width: 0; padding: clamp(1rem, 3.25vw, 1.75rem); border: 1px solid var(--line);
-  border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow);
+  padding: var(--card-padding);
+  border-color: var(--accent-border);
+  background-color: var(--tint);
+  box-shadow: var(--shadow);
 }
-.contact-layout h2 { display: flex; align-items: center; gap: .55rem; margin-bottom: .5rem; font-size: 1.13rem; }
-.contact-layout h2 svg { color: var(--accent); flex: none; }
-.email-address { overflow-wrap: anywhere; color: var(--muted); font-size: clamp(.94rem, 1.5vw, 1.08rem); }
-.contact-email .button-row { margin-top: 1.1rem; }
-.copy-status { font-size: .84rem; }
-.copy-status:not(:empty) { margin-top: .55rem; }
-.contact-profile { padding: .3rem clamp(0rem, 2.2vw, 1.2rem); }
-.contact-profile section + section { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-.contact-profile p { font-size: .94rem; }
+
+.contact-label, .contact-location { display: flex; align-items: center; gap: .75rem; }
+.contact-layout h2 { font-size: var(--card-title-size); letter-spacing: -.022em; }
+
+.email-address {
+  display: block;
+  width: 100%;
+  margin-block: 1rem;
+  padding: .7rem .75rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 620;
+  letter-spacing: -.03em;
+}
+
+.copy-status { min-block-size: 2lh; margin-top: .6rem; }
+.copy-status[data-state='copied'] { color: var(--accent); font-weight: 600; }
+.copy-status[data-state='copyError'] { color: var(--negative); }
+.button[aria-disabled='true'] { cursor: wait; }
+
+.contact-profile > * { padding: var(--card-padding); }
+.contact-profile > * + * { border-top: 1px solid var(--line); }
+.contact-profile app-social-links { display: block; margin-top: .75rem; }
+.contact-location p { margin-top: .2rem; }
 
 @include below($mobile) {
   .contact-layout { grid-template-columns: minmax(0, 1fr); }
-  .contact-profile { padding-inline: 0; }
+}
+
+@include below(30rem) {
+  .copy-status { min-block-size: 3lh; }
 }

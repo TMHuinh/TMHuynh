@@ -1,47 +1,36 @@
 @let text = site.text();
 <div class="container inner-page">
   <app-page-heading [title]="text.HEADER.nav.about" />
-  <div class="about-layout">
-    <div class="about-story">
-      <div class="bio">
+  <div class="about-overview">
+    <section class="surface-card biography" aria-labelledby="bio-title">
+      <h2 id="bio-title">{{ profile.name }}</h2>
+      <p class="bio-role">{{ profile.role }}</p>
+      <div class="bio-copy">
         <p>{{ text.ABOUT_PAGE.biography }}</p>
         <p>{{ text.ABOUT_PAGE.experience }}</p>
       </div>
-      <section class="direction">
-        <h2>{{ text.ABOUT_PAGE.career }}</h2>
-        <p>{{ text.ABOUT_PAGE.goal }}</p>
-      </section>
-      <div class="about-skills">
-        <section>
-          <h2>{{ text.SKILLS_PAGE.skillGroups.soft }}</h2>
-          <app-tags [tags]="text.SKILLS_PAGE.softSkills" [label]="text.SKILLS_PAGE.skillGroups.soft" />
-        </section>
-        <section>
-          <h2>{{ text.ABOUT_PAGE.languages }}</h2>
-          <p>{{ text.SKILLS_PAGE.englishLevel }}</p>
-        </section>
-      </div>
-    </div>
-    <aside class="academic">
-      <div class="academic-head">
-        <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c3 2.7 9 2.7 12 0v-6m4-2v6"/></svg>
-        <h2>{{ text.ABOUT_PAGE.education }}</h2>
-      </div>
-      <div class="school">
-        <h3>{{ text.ABOUT_PAGE.university }}</h3>
-        <p>{{ text.ABOUT_PAGE.major }}</p>
-        <p class="eyebrow">{{ text.ABOUT_PAGE.educationDates }}</p>
-      </div>
-      <div class="academic-award">
-        <h3>{{ text.ABOUT_PAGE.scholarship }}</h3>
-        <p>{{ text.ABOUT_PAGE.award }}</p>
-        <p class="semester-gpa">{{ text.ABOUT_PAGE.semesterGpa }}</p>
-      </div>
-      <p class="academic-location">
+      <p class="caption bio-location">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.25"/></svg>
         {{ text.COMMON.location }}
       </p>
-    </aside>
+    </section>
+    <section class="surface-card direction" aria-labelledby="direction-title">
+      <span class="icon-tile">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>
+      </span>
+      <h2 id="direction-title">{{ text.ABOUT_PAGE.career }}</h2>
+      <p>{{ text.ABOUT_PAGE.goal }}</p>
+    </section>
   </div>
+
+  <section class="about-section" aria-labelledby="about-education">
+    <h2 id="about-education" class="section-heading">{{ text.ABOUT_PAGE.education }}</h2>
+    <app-education-cards />
+  </section>
+
+  <section class="about-section" aria-labelledby="about-skills">
+    <h2 id="about-skills" class="section-heading">{{ text.HOME.skillsAndLanguages }}</h2>
+    <app-skill-groups [headingLevel]="3" [personalOnly]="true" />
+  </section>
   <app-contact-cta />
 </div>

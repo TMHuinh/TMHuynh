@@ -21,7 +21,8 @@ export const skills = {
   backend: ['Node.js', 'Express.js', 'REST APIs'],
   databases: ['MongoDB', 'PostgreSQL', 'Supabase', 'SQL Server', 'MariaDB'],
   tools: ['Git', 'GitHub', 'Figma'],
-  devops: ['Azure DevOps', 'Docker', 'Playwright'],
+  devops: ['Azure DevOps', 'Docker'],
+  testing: ['Playwright'],
 } as const;
 
 

@@ -28,8 +28,7 @@
     "intro": "Sinh viên Kỹ thuật phần mềm với sáu tháng kinh nghiệm phát triển tính năng thương mại điện tử bằng Angular và TypeScript. Đã xây dựng ứng dụng full stack với Node.js, REST API và PostgreSQL.",
     "selected": "Dự án nổi bật",
     "work": "Kinh nghiệm làm việc",
-    "skillsAndLanguages": "Kỹ năng & Ngoại ngữ",
-    "technicalSkills": "Kỹ năng chuyên môn"
+    "skillsAndLanguages": "Kỹ năng & Ngoại ngữ"
   },
   "ABOUT_PAGE": {
     "career": "Định hướng nghề nghiệp",
@@ -94,6 +93,8 @@
       "databases": "Cơ sở dữ liệu",
       "tools": "Công cụ phát triển",
       "devops": "DevOps và kiểm thử",
+      "devopsOnly": "DevOps",
+      "testing": "Kiểm thử",
       "soft": "Kỹ năng mềm",
       "languages": "Ngoại ngữ"
     },
@@ -113,6 +114,7 @@
     "email": "Email",
     "sendEmail": "Gửi email",
     "copy": "Sao chép email",
+    "copying": "Đang sao chép email…",
     "copied": "Đã sao chép địa chỉ email.",
     "copyError": "Không thể sao chép tự động. Bạn có thể chọn địa chỉ email để sao chép.",
     "action": "Liên hệ với Huynh"
@@ -155,7 +157,7 @@
         "Mã QR, tra cứu nguồn gốc và in nhãn"
       ],
       "architecture": "Frontend Vue giao tiếp với API Node.js/Express. Hệ thống dùng PostgreSQL trên Supabase để lưu dữ liệu nghiệp vụ, blockchain để xác minh bằng chứng và Docker để chạy các thành phần ứng dụng.",
-      "imageAlt": "Giao diện quản lý mã QR trong hệ thống truy xuất nguồn gốc thủy sản",
+      "imageAlt": "Trang tra cứu nguồn gốc thủy sản công khai sau khi quét mã QR",
       "contributionTopics": [
         "Xác thực và phân quyền",
         "Xác minh, đối soát và thử lại giao dịch",

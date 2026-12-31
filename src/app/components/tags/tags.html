@@ -1,4 +1,4 @@
-<ul class="tag-list" [class.stack]="appearance() === 'stack'" [class.skills]="appearance() === 'skills'" [attr.aria-label]="label() || null">
+<ul class="tag-list" role="list" [class.stack]="appearance() === 'stack'" [class.skills]="appearance() === 'skills'" [attr.aria-label]="label() || null">
   @for (tag of tags(); track tag) {
     <li>
       @if (appearance() !== 'compact') {

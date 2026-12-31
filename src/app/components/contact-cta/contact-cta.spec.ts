@@ -9,6 +9,6 @@ describe('ContactCta', () => {
     await fixture.whenStable();
     const element: HTMLElement = fixture.nativeElement;
 
-    expect(element.querySelector('a[href="/vi/lien-he"]')?.textContent?.trim()).toBe('Liên hệ');
+    expect(element.querySelector('a[href="/vi/lien-he"]')?.textContent?.trim()).toBe('Liên hệ với Huynh');
   });
 });

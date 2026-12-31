@@ -1,30 +1,111 @@
+@use 'mixins' as *;
+
 :host { display: block; min-width: 0; }
+
 .project-card {
-  display: flex; flex-direction: column; height: 100%; padding: .75rem;
-  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow);
-  transition: border-color var(--transition), box-shadow var(--transition);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: var(--shadow);
 }
+
 .project-card:focus-within { border-color: var(--rule); box-shadow: var(--shadow-hover); }
+
 @media (hover: hover) {
   .project-card:hover { border-color: var(--rule); box-shadow: var(--shadow-hover); }
 }
+
 .project-media {
-  display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  aspect-ratio: 16 / 9; min-width: 0; padding: clamp(.45rem, 1.35vw, .9rem);
-  border-radius: calc(var(--radius) - .25rem); background: var(--photo-mat);
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  aspect-ratio: 16 / 10;
+  min-width: 0;
+  overflow: clip;
+  border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+  border-bottom: 1px solid var(--line);
 }
-.project-media img { width: 100%; height: 100%; min-height: 0; object-fit: contain; border-radius: .4rem; }
+
+.project-media img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: .4rem;
+  background-color: var(--surface);
+  object-fit: contain;
+  transition: transform var(--motion-media) var(--ease-out);
+}
+
+.project-media:focus-visible { outline-offset: -4px; }
+
 .project-body {
-  display: grid; grid-template-rows: auto auto 1fr auto auto; gap: .6rem;
-  flex: 1; min-width: 0; padding: 1.15rem clamp(.35rem, 1.45vw, 1rem) .55rem;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto auto;
+  flex: 1;
+  min-width: 0;
+  gap: .6rem;
+  padding: clamp(1rem, 2.6vw, 1.65rem);
 }
-.project-body h2, .project-body h3 { font-size: clamp(1.16rem, 2.1vw, 1.48rem); text-wrap: pretty; }
-.project-body h2 a, .project-body h3 a { text-decoration: none; }
-.project-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .75rem; font-size: .78rem; }
+
+.project-body :is(h2, h3) {
+  font-size: var(--subheading-size);
+  font-weight: 680;
+  letter-spacing: -.022em;
+  text-wrap: pretty;
+}
+
+.project-body :is(h2, h3) a { text-decoration: none; }
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .15rem .75rem;
+  font-size: .78rem;
+}
+
+.project-meta > span:first-child { color: var(--ink); font-weight: 560; }
 .project-dates { font-variant-numeric: tabular-nums; }
-.project-summary { margin-block: .12rem .25rem; font-size: .92rem; line-height: 1.65; text-wrap: pretty; }
-.project-links { display: grid; justify-items: start; gap: .55rem; margin-top: .35rem; padding-top: .9rem; border-top: 1px solid var(--line); }
-.project-detail { color: var(--accent); }
-.project-detail:hover { color: var(--accent); }
-.project-external { display: flex; flex-wrap: wrap; gap: .15rem .2rem; }
-.project-external a { gap: .35rem; padding-inline: .4rem; font-size: .8rem; }
+.project-role { display: flex; flex-wrap: wrap; gap: .1rem .45rem; font-size: .84rem; }
+.project-role strong { color: var(--accent); font-weight: 620; }
+.project-summary { margin: .15rem 0 .4rem; font-size: .92rem; line-height: 1.65; text-wrap: pretty; }
+
+.project-links {
+  display: grid;
+  gap: .4rem;
+  margin-top: .5rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--line);
+}
+
+.project-detail { justify-self: start; }
+
+.project-external {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .5rem;
+}
+
+.project-repositories { display: flex; flex-wrap: wrap; gap: .5rem; }
+.project-external a { gap: .35rem; padding-inline: .5rem; font-size: .8rem; }
+.project-demo { color: var(--ink); }
+
+@supports (grid-template-rows: subgrid) {
+  @media (width > $mobile) {
+    :host {
+      display: grid;
+      grid-row: span 7;
+      grid-template-rows: subgrid;
+    }
+
+    // Share media, title, metadata, role, summary, tags and actions across both cards.
+    .project-card, .project-body { display: grid; grid-template-rows: subgrid; }
+    .project-card { grid-row: 1 / -1; height: auto; }
+    .project-body { grid-row: 2 / -1; row-gap: .6rem; }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-media:hover img { transform: scale(1.035); }
+}

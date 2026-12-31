@@ -29,21 +29,42 @@
   --accent-hover: #1d4ed8;
   --accent-soft: #eff6ff;
   --on-accent: #fff;
+  --negative: #a12630;
   --focus: #2563eb;
   --photo-mat: #f1f4f8;
   --shadow: 0 1px 2px #0f172a08, 0 8px 24px #0f172a07;
   --shadow-hover: 0 2px 5px #0f172a0a, 0 12px 32px #0f172a10;
   --font: Inter, "Segoe UI", system-ui, sans-serif;
+  --body-size: 1rem;
+  --lede-size: clamp(1rem, 1.55vw, 1.15rem);
+  --caption-size: .875rem;
+  --button-size: .9rem;
+  --page-title-size: clamp(2.35rem, 5vw, 4.25rem);
+  --section-title-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  --subheading-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  --card-title-size: clamp(1.12rem, 1.8vw, 1.4rem);
+  --heading-line: 1.22;
+  --content-measure: 64ch;
   --container: 68rem;
   --gutter: clamp(1.125rem, 4vw, 3.5rem);
   --header-height: 4.25rem;
-  --page-title-size: clamp(2rem, 4.5vw, 3.125rem);
-  --section-gap: clamp(3.25rem, 6vw, 5.5rem);
+  --page-padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  --section-gap: clamp(3.75rem, 7vw, 6.5rem);
+  --section-heading-gap: clamp(1.25rem, 3vw, 2rem);
+  --card-padding: clamp(1rem, 3vw, 2rem);
   --grid-gap: clamp(1rem, 2.4vw, 1.75rem);
   --radius-sm: .55rem;
   --radius: .875rem;
   --radius-lg: 1rem;
-  --transition: 180ms ease;
+  --ease-out: cubic-bezier(.2, .75, .25, 1);
+  --motion-control: 180ms;
+  --motion-media: 260ms;
+  --motion-reveal: 420ms;
+  --motion-hero: 520ms;
+  --motion-stagger: 45ms;
+  --transition: var(--motion-control) var(--ease-out);
+  --accent-border: color-mix(in srgb, var(--accent) 22%, var(--line));
+  --tint: color-mix(in srgb, var(--accent-soft) 65%, var(--surface));
 }
 
 :root[data-theme='dark'] {
@@ -59,6 +80,7 @@
   --accent-hover: #b5cdff;
   --accent-soft: #1a2944;
   --on-accent: #101b30;
+  --negative: #ffb4bd;
   --focus: #94b8ff;
   --photo-mat: #101620;
   --shadow: 0 2px 4px #0003, 0 8px 24px #0002;

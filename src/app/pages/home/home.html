@@ -2,8 +2,11 @@
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="container hero-inner">
+    <div class="hero-mark" aria-hidden="true">
+      <img src="/assets/brand/tmh-code-logo.svg" alt="" width="32" height="32">
+    </div>
     <p class="hero-greeting">{{ text.HOME.greeting }}</p>
-    <h1 id="hero-title">{{ profile.name }}<span aria-hidden="true">.</span></h1>
+    <h1 id="hero-title">{{ profile.name.slice(0, nameBreak + 1) }}<span>{{ profile.name.slice(nameBreak + 1) }}</span></h1>
     <p class="hero-role">{{ profile.role }}</p>
     <p class="hero-intro">{{ text.HOME.intro }}</p>
     <div class="button-row hero-actions">
@@ -16,51 +19,29 @@
         {{ text.HEADER.nav.contact }}
       </a>
     </div>
-    <div class="hero-profile">
-      <app-social-links />
-      <p>
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.25"/></svg>
-        {{ text.COMMON.location }}
-      </p>
-    </div>
+  </div>
+  <div class="container hero-profile">
+    <app-social-links class="social-pills" />
+    <p>
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.25"/></svg>
+      {{ text.COMMON.location }}
+    </p>
   </div>
 </section>
 
-<div class="container cv-sections">
+<div class="container home-sections">
   <section aria-labelledby="work-title">
-    <h2 id="work-title" class="cv-heading">{{ text.HOME.work }}</h2>
-    <app-timeline [compact]="true" />
+    <h2 id="work-title" class="section-heading">{{ text.HOME.work }}</h2>
+    <app-timeline [headingLevel]="3" />
   </section>
 
   <section aria-labelledby="education">
-    <h2 id="education" class="cv-heading" tabindex="-1">{{ text.ABOUT_PAGE.education }}</h2>
-    <div class="education">
-      <div class="school">
-        <span class="education-icon">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c3 2.7 9 2.7 12 0v-6m4-2v6"/></svg>
-        </span>
-        <div>
-          <h3>{{ text.ABOUT_PAGE.university }}</h3>
-          <p>{{ text.ABOUT_PAGE.major }}</p>
-          <p class="school-dates">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h2m2 0h2m2 0h2m-10 3h2m2 0h2"/></svg>
-            {{ text.ABOUT_PAGE.educationDates }}
-          </p>
-        </div>
-      </div>
-      <div class="award">
-        <svg class="award-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0V3Zm0 2H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4m-5 3v5m-4 0h8"/></svg>
-        <div>
-          <h3>{{ text.ABOUT_PAGE.scholarship }}</h3>
-          <p>{{ text.ABOUT_PAGE.award }}</p>
-          <p class="semester-gpa">{{ text.ABOUT_PAGE.semesterGpa }}</p>
-        </div>
-      </div>
-    </div>
+    <h2 id="education" class="section-heading" tabindex="-1">{{ text.ABOUT_PAGE.education }}</h2>
+    <app-education-cards />
   </section>
 
   <section aria-labelledby="selected-title">
-    <h2 id="selected-title" class="cv-heading">{{ text.HOME.selected }}</h2>
+    <h2 id="selected-title" class="section-heading">{{ text.HOME.selected }}</h2>
     <div class="project-grid">
       @for (item of projects; track item.slug) {
         <app-project-card [project]="item" [headingLevel]="3" />
@@ -69,30 +50,8 @@
   </section>
 
   <section aria-labelledby="skills-title">
-    <h2 id="skills-title" class="cv-heading">{{ text.HOME.skillsAndLanguages }}</h2>
-    <div class="skills-grid">
-      <section class="skills-panel">
-        <h3>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16"/></svg>
-          {{ text.HOME.technicalSkills }}
-        </h3>
-        <ul>
-          <li><strong>{{ text.SKILLS_PAGE.skillGroups.programming }}</strong> · {{ skills.programming.join(', ') }}</li>
-          <li><strong>{{ text.SKILLS_PAGE.skillGroups.frontend }}</strong> · {{ skills.frontend.join(', ') }}</li>
-          <li><strong>{{ text.SKILLS_PAGE.skillGroups.backend }}</strong> · {{ skills.backend.join(', ') }}</li>
-          <li><strong>{{ text.SKILLS_PAGE.skillGroups.databases }}</strong> · {{ skills.databases.join(', ') }}</li>
-          <li><strong>{{ text.SKILLS_PAGE.skillGroups.tools }}</strong> · {{ developmentTools }}</li>
-        </ul>
-      </section>
-      <section class="skills-panel">
-        <h3>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18m0-18a14 14 0 0 0 0 18"/></svg>
-          {{ text.SKILLS_PAGE.skillGroups.languages }}
-        </h3>
-        <ul><li>{{ text.SKILLS_PAGE.englishLevel }}</li></ul>
-        <h3 class="soft-skills">{{ text.SKILLS_PAGE.skillGroups.soft }}</h3>
-        <ul><li>{{ text.SKILLS_PAGE.softSkills.join(', ') }}</li></ul>
-      </section>
-    </div>
+    <h2 id="skills-title" class="section-heading">{{ text.HOME.skillsAndLanguages }}</h2>
+    <app-skill-groups [headingLevel]="3" [combineTesting]="true" />
   </section>
+  <app-contact-cta [compact]="true" />
 </div>

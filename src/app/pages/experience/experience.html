@@ -1,8 +1,6 @@
 @let text = site.text();
 <div class="container inner-page">
-  <app-page-heading [title]="text.HEADER.nav.experience" />
-  <div class="career-track">
-    <app-timeline />
-  </div>
+  <app-page-heading [title]="text.HEADER.nav.experience" [description]="text.EXPERIENCE_PAGE.progression" />
+  <app-timeline />
   <app-contact-cta />
 </div>

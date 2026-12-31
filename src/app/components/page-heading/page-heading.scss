@@ -1,10 +1,46 @@
-.page-heading { display: grid; gap: .55rem; padding-bottom: clamp(1.2rem, 2.75vw, 2rem); }
-.breadcrumb { margin-bottom: .15rem; color: var(--muted); font-size: .8rem; line-height: 1.45; }
-.breadcrumb ol { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .5rem; list-style: none; padding: 0; }
+:host { display: block; }
+.page-heading { margin-block-end: var(--section-heading-gap); }
+
+.breadcrumb {
+  margin-bottom: .75rem;
+  color: var(--muted);
+  font-size: var(--caption-size);
+  line-height: 1.45;
+}
+
+.breadcrumb ol { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem .6rem; list-style: none; padding: 0; }
 .breadcrumb li { min-width: 0; overflow-wrap: anywhere; }
-.breadcrumb li + li::before { content: '/'; margin-right: .5rem; color: var(--muted); }
-.breadcrumb a { text-decoration: none; }
+.breadcrumb li + li::before { content: ''; display: inline-block; width: .35rem; height: .35rem; margin-inline-end: .65rem; border: solid var(--rule); border-width: 1px 1px 0 0; rotate: 45deg; vertical-align: .1em; }
+.breadcrumb a { display: inline-block; padding-block: .35rem; text-decoration: none; }
 .breadcrumb a:hover { text-decoration: underline; }
-.breadcrumb [aria-current] { color: var(--ink); }
-h1 { max-width: 25ch; font-size: var(--page-title-size); }
-.lede { margin-top: .2rem; }
+.breadcrumb [aria-current] { color: var(--ink); font-weight: 550; }
+
+.page-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  gap: .75rem;
+  padding: clamp(1.25rem, 4.5vw, 3rem) var(--card-padding);
+  border-color: var(--accent-border);
+  background-color: var(--panel-bg);
+  background-image: radial-gradient(ellipse at 94% 0%, var(--accent-soft), transparent 75%);
+}
+
+.page-intro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 2.75rem 2.75rem;
+  mask-image: radial-gradient(ellipse at 100% 0%, #000, transparent 73%);
+  pointer-events: none;
+}
+
+h1 { max-width: 27ch; overflow-wrap: anywhere; text-wrap: pretty; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-intro { animation: reveal var(--motion-reveal) var(--ease-out) both; }
+}
