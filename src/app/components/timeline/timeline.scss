@@ -115,3 +115,55 @@
     animation: reveal var(--motion-reveal) var(--ease-out) both;
   }
 }
+
+:host-context(app-home) {
+  .career {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: .875rem clamp(1rem, 2.5vw, 1.75rem);
+  }
+
+  .career-employer { gap: .55rem; }
+  .career-employer a { font-size: clamp(1rem, .95rem + .26vw, 1.1875rem); }
+  .career-icon { width: 2.5rem; background: var(--tint); }
+  .career-icon svg { width: 1.2rem; height: 1.2rem; }
+
+  .timeline {
+    --timeline-point: 1.7rem;
+    --timeline-gap: .75rem;
+  }
+
+  .timeline-item { padding-inline-start: clamp(1rem, 2vw, 1.55rem); }
+  .timeline-item + .timeline-item { margin-top: var(--timeline-gap); }
+  .timeline-item::before {
+    inset-block-start: var(--timeline-point);
+    width: .625rem;
+    height: .625rem;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+    translate: -50% -50%;
+  }
+  .timeline-item:not(:last-child)::after {
+    inset-block: var(--timeline-point) calc(-1 * (var(--timeline-gap) + var(--timeline-point)));
+    width: 2px;
+    background: linear-gradient(var(--accent), var(--accent-border) 88%);
+  }
+
+  .timeline-card { padding: var(--home-card-padding); }
+  .timeline-card:is(:hover, :focus-within) { border-color: var(--accent-border); box-shadow: var(--shadow-hover); }
+  .timeline-heading { gap: .35rem .75rem; }
+  .timeline-heading :is(h2, h3) { font-size: var(--home-card-title); }
+  .timeline-date { padding: .15rem .45rem; font-size: var(--home-meta); }
+  .timeline .bullet-list { margin-top: .65rem; font-size: var(--home-copy); line-height: 1.6; }
+  .timeline .bullet-list li + li { margin-top: .28rem; }
+  .timeline app-tags { margin-top: .6rem; }
+
+  @include below($mobile) {
+    .career { grid-template-columns: minmax(0, 1fr); }
+    .timeline { margin-inline-start: .75rem; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline-item.is-visible .timeline-card { --reveal-opacity: .9; --reveal-distance: .5rem; }
+    .timeline-item + .timeline-item.is-visible .timeline-card { animation-delay: var(--motion-stagger); }
+  }
+}

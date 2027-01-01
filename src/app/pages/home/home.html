@@ -32,26 +32,26 @@
 <div class="container home-sections">
   <section aria-labelledby="work-title">
     <h2 id="work-title" class="section-heading">{{ text.HOME.work }}</h2>
-    <app-timeline [headingLevel]="3" />
+    <app-timeline [headingLevel]="3" [points]="text.HOME.experiencePoints" />
   </section>
 
   <section aria-labelledby="education">
     <h2 id="education" class="section-heading" tabindex="-1">{{ text.ABOUT_PAGE.education }}</h2>
-    <app-education-cards />
+    <app-education-cards data-home-reveal />
   </section>
 
   <section aria-labelledby="selected-title">
     <h2 id="selected-title" class="section-heading">{{ text.HOME.selected }}</h2>
     <div class="project-grid">
       @for (item of projects; track item.slug) {
-        <app-project-card [project]="item" [headingLevel]="3" />
+        <app-project-card data-home-reveal [project]="item" [headingLevel]="3" [summary]="text.HOME.projectSummaries[item.slug]" />
       }
     </div>
   </section>
 
   <section aria-labelledby="skills-title">
     <h2 id="skills-title" class="section-heading">{{ text.HOME.skillsAndLanguages }}</h2>
-    <app-skill-groups [headingLevel]="3" [combineTesting]="true" />
+    <app-skill-groups data-home-reveal [headingLevel]="3" [combineTesting]="true" />
   </section>
-  <app-contact-cta [compact]="true" />
+  <app-contact-cta data-home-reveal [compact]="true" />
 </div>

@@ -21,7 +21,7 @@
             </p>
           </div>
           <ul class="bullet-list">
-            @for (point of role.points; track point) { <li>{{ point }}</li> }
+            @for (point of points()?.[item.id] ?? role.points; track point) { <li>{{ point }}</li> }
           </ul>
           <app-tags [tags]="item.stack" [label]="text.COMMON.stack" />
         </div>

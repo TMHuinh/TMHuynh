@@ -191,3 +191,38 @@ test('header and footer motion follows interaction and reduced-motion preference
   assert.equal(await header.evaluate(el => getComputedStyle(el).animationName), 'none');
   assert.equal(await navigation.locator('a').first().evaluate(el => getComputedStyle(el).animationName), 'none');
 });
+
+test('home keeps its sections and aligns project cards at desktop and mobile widths', async t => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  t.after(() => page.close());
+  await page.goto(origin + '/en');
+  await page.evaluate(() => document.fonts.ready);
+
+  const home = page.locator('app-home');
+  assert.match(await home.locator('.hero-intro').textContent(), /IUH.*MongoDB/);
+  const projects = home.locator('.project-card');
+  assert.equal(await home.locator('.timeline-item').count(), 2);
+  assert.equal(await home.locator('.timeline-item .bullet-list li').count(), 8);
+  assert.match(await projects.first().locator('.project-summary').textContent(), /Gemini AI/);
+  assert.equal(await home.locator('.education-card').count(), 2);
+  assert.equal(await home.locator('.skills-panel').count(), 8);
+  assert.equal(await home.locator('.contact-cta a').count(), 3);
+  assert.equal(await home.locator('img[src="/assets/tech/java.svg"]').count(), 1);
+  const employerLines = await home.locator('.career-employer a').evaluate(link => {
+    const text = document.createRange();
+    text.selectNodeContents(link);
+    return text.getClientRects().length;
+  });
+  assert.equal(employerLines, 1);
+
+  const projectTops = await projects.evaluateAll(cards => cards.map(card => card.getBoundingClientRect().top));
+  const actionTops = await home.locator('.project-detail').evaluateAll(links => links.map(link => link.getBoundingClientRect().top));
+  assert.equal(projectTops.length, 2);
+  assert.ok(Math.abs(projectTops[0] - projectTops[1]) < 1);
+  assert.ok(Math.abs(actionTops[0] - actionTops[1]) < 1);
+
+  await page.setViewportSize({ width: 320, height: 760 });
+  const mobileTops = await projects.evaluateAll(cards => cards.map(card => card.getBoundingClientRect().top));
+  assert.ok(mobileTops[1] > mobileTops[0]);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+});

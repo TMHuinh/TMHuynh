@@ -109,3 +109,35 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .project-media:hover img { transform: scale(1.035); }
 }
+
+:host-context(app-home) {
+  .project-card:is(:hover, :focus-within) { border-color: var(--accent-border); }
+
+  .project-media {
+    --media-padding: clamp(.625rem, 1.6vw, 1.125rem);
+    padding-block-start: clamp(1.2rem, 2vw, 1.55rem);
+    background:
+      linear-gradient(var(--panel-bg) 1.125rem, transparent 1.125rem),
+      radial-gradient(ellipse at 35% 0%, var(--accent-soft), var(--photo-mat) 84%);
+  }
+
+  .project-media img { border-radius: .5rem; }
+
+  .project-body { padding: var(--home-card-padding); gap: .5rem; }
+  .project-body :is(h2, h3) { font-size: clamp(1.1875rem, 1rem + .8vw, 1.625rem); }
+  .project-body :is(h2, h3) a:is(:hover, :focus-visible) { text-decoration: underline; }
+  .project-meta, .project-role, .project-external a { font-size: var(--home-meta); }
+  .project-summary { margin-block: .1rem .25rem; font-size: var(--home-copy); }
+  .project-links { margin-top: .25rem; padding-top: .65rem; border-color: var(--accent-border); }
+  .project-repositories { gap: .25rem; }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .project-card {
+      transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition), translate var(--transition);
+    }
+    .project-card:hover { translate: 0 -3px; }
+    .project-media:hover img { transform: scale(1.025); }
+    .project-detail svg { transition: transform var(--transition); }
+    .project-detail:hover svg { transform: translateX(2px); }
+  }
+}

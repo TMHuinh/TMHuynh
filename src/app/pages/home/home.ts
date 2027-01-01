@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { profile } from '../../core/profile';
 import { projects } from '../../core/projects';
@@ -22,4 +22,26 @@ export class Home {
   protected readonly profile = profile;
   protected readonly nameBreak = profile.name.lastIndexOf(' ');
   protected readonly projects = projects.slice(0, 2);
+
+  constructor() {
+    const { nativeElement } = inject<ElementRef<HTMLElement>>(ElementRef);
+    const destroy = inject(DestroyRef);
+
+    afterNextRender({
+      read: () => {
+        if (typeof IntersectionObserver === 'undefined') return;
+
+        const observer = new IntersectionObserver(entries => {
+          for (const { isIntersecting, target } of entries) {
+            if (!isIntersecting) continue;
+            target.classList.add('is-visible');
+            observer.unobserve(target);
+          }
+        }, { rootMargin: '0px 0px -32px' });
+
+        nativeElement.querySelectorAll('[data-home-reveal]').forEach(element => observer.observe(element));
+        destroy.onDestroy(() => observer.disconnect());
+      },
+    });
+  }
 }

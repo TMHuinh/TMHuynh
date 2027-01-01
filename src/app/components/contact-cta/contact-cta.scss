@@ -26,3 +26,19 @@
 @include below($tablet) {
   .contact-cta { grid-template-columns: minmax(0, 1fr); }
 }
+
+:host-context(app-home) {
+  .contact-cta {
+    gap: 1rem 1.5rem;
+    padding: clamp(1.125rem, 3.5vw, 2.5rem);
+    background:
+      radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 68%),
+      linear-gradient(120deg, var(--surface), var(--accent-soft));
+    box-shadow: var(--shadow);
+  }
+
+  .cta-copy h2 { font-size: clamp(1.55rem, 1.2rem + 1.2vw, 2.3rem); }
+  .button-row { gap: .5rem; }
+  .button { padding-inline: .9rem; }
+  .button-outline:is(:hover, :focus-visible) { background: var(--tint); border-color: var(--accent-border); }
+}

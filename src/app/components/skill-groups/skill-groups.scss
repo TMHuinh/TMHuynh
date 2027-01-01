@@ -40,3 +40,24 @@
 @include below(30rem) {
   .skills-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+:host-context(app-home) {
+  .skills-grid {
+    gap: clamp(.5rem, 1.25vw, .9rem);
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .skills-panel {
+    padding: clamp(.8rem, 1.65vw, 1.15rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+  }
+
+  .skills-panel:hover { border-color: var(--accent-border); background-color: var(--tint); box-shadow: var(--shadow-hover); }
+  .skills-panel :is(h2, h3) { margin-bottom: .6rem; font-size: var(--home-card-title); }
+  .skills-panel p { font-size: var(--home-copy); }
+}

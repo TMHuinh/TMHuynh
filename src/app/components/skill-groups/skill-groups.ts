@@ -24,7 +24,7 @@ export class SkillGroups {
         name,
         label: name === 'devops' && !combine ? skillGroups.devopsOnly : skillGroups[name],
         tags: name === 'devops' && combine ? [...skills.devops, ...skills.testing] : skills[name],
-        appearance: 'skills' as const,
+        appearance: combine ? 'home-skills' as const : 'skills' as const,
       }));
 
     return [

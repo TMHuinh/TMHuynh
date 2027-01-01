@@ -25,10 +25,28 @@
   },
   "HOME": {
     "greeting": "Hi, I’m",
-    "intro": "Software Engineering student with six months of experience building e-commerce features in Angular and TypeScript. Built full-stack applications with Node.js, REST APIs and PostgreSQL.",
+    "intro": "I study Software Engineering at the Industrial University of Ho Chi Minh City (IUH) and have hands-on experience developing web applications, especially e-commerce systems. I’ve built frontends with Angular and TypeScript and full-stack applications with Node.js, Express.js, REST APIs, PostgreSQL and MongoDB.",
     "selected": "Selected projects",
     "work": "Work experience",
-    "skillsAndLanguages": "Skills & Languages"
+    "skillsAndLanguages": "Skills & Languages",
+    "experiencePoints": {
+      "developer": [
+        "Built e-commerce features for product customization, checkout and pre-order deposits.",
+        "Integrated APIs and improved filtering, search, pagination and multilingual interfaces.",
+        "Improved responsive layouts and SEO, and refactored components to simplify maintenance.",
+        "Managed source code in Azure DevOps and built tools to support testing."
+      ],
+      "intern": [
+        "Built e-commerce interfaces with Angular and TypeScript.",
+        "Integrated REST APIs for cart and checkout workflows and synchronized application state.",
+        "Implemented search, product customization, social sharing and password reset.",
+        "Improved responsive layouts and Safari/iOS compatibility."
+      ]
+    },
+    "projectSummaries": {
+      "seafood-provenance-system": "A system for managing and tracing farmed shrimp and crab through farming, harvest, transport and distribution. It supports blockchain verification, QR code lookup and Q&A with Gemini AI.",
+      "electronics-shop-management": "A full-stack e-commerce app for electronic components with an online storefront, product management, a shopping cart, order management, user authentication and sales statistics."
+    }
   },
   "ABOUT_PAGE": {
     "career": "Career direction",

@@ -17,6 +17,7 @@ type Project = (typeof projects)[number];
 export class ProjectCard {
   readonly project = input.required<Project>();
   readonly headingLevel = input<2 | 3>(2);
+  readonly summary = input<string>();
   protected readonly site = inject(SiteService);
   protected readonly month = formatMonth;
 }

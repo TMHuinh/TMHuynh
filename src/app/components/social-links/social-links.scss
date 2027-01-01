@@ -21,6 +21,17 @@
   background-color: var(--accent-soft);
 }
 
+:host-context(.hero-profile) .quiet-link:is(:hover, :focus-visible) {
+  border-color: var(--accent-border);
+  background-color: var(--tint);
+  color: var(--accent);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :host-context(.hero-profile) :is(svg, .icon-github) { transition: transform var(--transition); }
+  :host-context(.hero-profile) .quiet-link:hover :is(svg, .icon-github) { transform: translateY(-2px); }
+}
+
 :host(.footer-social) .social-links {
   gap: .5rem;
 }

@@ -13,6 +13,7 @@ import { Tags } from '../tags/tags';
 })
 export class Timeline {
   readonly headingLevel = input<2 | 3>(2);
+  readonly points = input<Readonly<Record<(typeof experience)[number]['id'], readonly string[]>>>();
   protected readonly site = inject(SiteService);
   protected readonly experience = experience;
   protected readonly profile = profile;

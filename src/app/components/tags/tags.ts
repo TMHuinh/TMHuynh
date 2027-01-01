@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
 const logos: Readonly<Partial<Record<string, string>>> = {
   Angular: 'angular',
@@ -15,6 +15,20 @@ const logos: Readonly<Partial<Record<string, string>>> = {
   GitHub: 'github',
 };
 
+const homeLogos: typeof logos = {
+  ...logos,
+  Java: 'java',
+  HTML: 'html5',
+  'CSS / SCSS': 'sass',
+  Bootstrap: 'bootstrap',
+  Supabase: 'supabase',
+  'SQL Server': 'sqlserver',
+  MariaDB: 'mariadb',
+  Figma: 'figma',
+  'Azure DevOps': 'azuredevops',
+  Playwright: 'playwright',
+};
+
 @Component({
   selector: 'app-tags',
   templateUrl: './tags.html',
@@ -24,6 +38,6 @@ const logos: Readonly<Partial<Record<string, string>>> = {
 export class Tags {
   readonly tags = input.required<readonly string[]>();
   readonly label = input('');
-  readonly appearance = input<'compact' | 'stack' | 'skills'>('compact');
-  protected readonly logos = logos;
+  readonly appearance = input<'compact' | 'stack' | 'skills' | 'home-skills'>('compact');
+  protected readonly logos = computed(() => this.appearance() === 'home-skills' ? homeLogos : logos);
 }

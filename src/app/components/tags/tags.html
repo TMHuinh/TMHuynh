@@ -1,8 +1,8 @@
-<ul class="tag-list" role="list" [class.stack]="appearance() === 'stack'" [class.skills]="appearance() === 'skills'" [attr.aria-label]="label() || null">
+<ul class="tag-list" role="list" [class.stack]="appearance() === 'stack'" [class.skills]="appearance() === 'skills' || appearance() === 'home-skills'" [attr.aria-label]="label() || null">
   @for (tag of tags(); track tag) {
     <li>
       @if (appearance() !== 'compact') {
-        @if (logos[tag]; as logo) {
+        @if (logos()[tag]; as logo) {
           <img class="tag-icon" [src]="'/assets/tech/' + logo + '.svg'" [class.reverse-logo]="logo === 'express' || logo === 'github'"
             alt="" width="20" height="20" loading="lazy" decoding="async">
         } @else {

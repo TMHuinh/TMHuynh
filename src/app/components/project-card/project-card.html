@@ -21,7 +21,7 @@
         <time [attr.datetime]="item.to">{{ month(item.to, site.language()) }}</time></span>
     </p>
     <p class="project-role">{{ text.PROJECTS_PAGE.role }} <strong>{{ item.role }}</strong></p>
-    <p class="project-summary">{{ copy.summary }}</p>
+    <p class="project-summary">{{ summary() ?? copy.summary }}</p>
     <app-tags [tags]="item.stack" [label]="text.COMMON.stack" />
     <div class="project-links">
       <a class="button button-tinted project-detail" [routerLink]="site.url('detail', item.slug)"

@@ -52,3 +52,31 @@
 @include below($mobile) {
   .education { grid-template-columns: minmax(0, 1fr); }
 }
+
+:host-context(app-home) {
+  .education-card {
+    gap: .85rem;
+    padding: var(--home-card-padding);
+    border-color: var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .education-card:hover { border-color: var(--accent-border); box-shadow: var(--shadow-hover); }
+  .education-card .icon-tile { width: 2.5rem; background: var(--tint); }
+  .education-card .icon-tile svg { width: 1.25rem; height: 1.25rem; }
+  .education-card h3 { margin-bottom: .35rem; font-size: var(--home-card-title); }
+  .education-card p { font-size: var(--home-copy); }
+
+  .education-card :is(.school-dates, .semester-gpa) {
+    margin-top: .55rem;
+    font-size: var(--home-meta);
+  }
+
+  .semester-gpa {
+    padding: .2rem .5rem;
+    border-color: var(--accent-border);
+    background: var(--tint);
+    color: var(--accent);
+  }
+}

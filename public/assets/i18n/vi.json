@@ -25,10 +25,28 @@
   },
   "HOME": {
     "greeting": "Xin chào, mình là",
-    "intro": "Sinh viên Kỹ thuật phần mềm với sáu tháng kinh nghiệm phát triển tính năng thương mại điện tử bằng Angular và TypeScript. Đã xây dựng ứng dụng full stack với Node.js, REST API và PostgreSQL.",
+    "intro": "Mình học Kỹ thuật phần mềm tại Đại học Công nghiệp Thành phố Hồ Chí Minh (IUH) và có kinh nghiệm phát triển ứng dụng web, đặc biệt là thương mại điện tử. Mình đã phát triển frontend bằng Angular và TypeScript, đồng thời xây dựng ứng dụng full stack với Node.js, Express.js, REST API, PostgreSQL và MongoDB.",
     "selected": "Dự án nổi bật",
     "work": "Kinh nghiệm làm việc",
-    "skillsAndLanguages": "Kỹ năng & Ngoại ngữ"
+    "skillsAndLanguages": "Kỹ năng & Ngoại ngữ",
+    "experiencePoints": {
+      "developer": [
+        "Phát triển tính năng thương mại điện tử cho tùy chỉnh sản phẩm, thanh toán và đặt cọc đơn đặt trước.",
+        "Tích hợp API, cải thiện bộ lọc, tìm kiếm, phân trang và giao diện đa ngôn ngữ.",
+        "Tối ưu giao diện responsive và SEO, tái cấu trúc component để dễ bảo trì.",
+        "Quản lý mã nguồn trên Azure DevOps và xây dựng công cụ hỗ trợ kiểm thử."
+      ],
+      "intern": [
+        "Phát triển giao diện thương mại điện tử bằng Angular và TypeScript.",
+        "Tích hợp REST API cho giỏ hàng và thanh toán, đồng bộ trạng thái ứng dụng.",
+        "Triển khai tìm kiếm, tùy chỉnh sản phẩm, chia sẻ mạng xã hội và đặt lại mật khẩu.",
+        "Cải thiện giao diện responsive và khả năng tương thích Safari/iOS."
+      ]
+    },
+    "projectSummaries": {
+      "seafood-provenance-system": "Hệ thống quản lý và truy xuất nguồn gốc tôm, cua nuôi qua các khâu nuôi trồng, thu hoạch, vận chuyển và phân phối. Hỗ trợ xác minh dữ liệu bằng blockchain, tra cứu qua mã QR và hỏi đáp với Gemini AI.",
+      "electronics-shop-management": "Ứng dụng thương mại điện tử full stack cho linh kiện điện tử, gồm cửa hàng trực tuyến, quản lý sản phẩm, giỏ hàng, đơn hàng, xác thực người dùng và thống kê doanh số."
+    }
   },
   "ABOUT_PAGE": {
     "career": "Định hướng nghề nghiệp",
