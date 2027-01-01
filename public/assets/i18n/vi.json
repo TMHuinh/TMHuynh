@@ -49,6 +49,15 @@
     }
   },
   "ABOUT_PAGE": {
+    "location": "Địa điểm",
+    "stack": {
+      "title": "Phát triển ứng dụng Full Stack",
+      "frontend": "Frontend",
+      "backend": "Backend & REST API",
+      "database": "Cơ sở dữ liệu"
+    },
+    "journey": "Hành trình phát triển",
+    "journeyStages": ["Nền tảng học tập", "Kinh nghiệm thực tế", "Phát triển dự án"],
     "career": "Định hướng nghề nghiệp",
     "education": "Học vấn",
     "scholarship": "Học bổng học tập",
@@ -58,9 +67,21 @@
     "educationDates": "2022 – 03/2027 (dự kiến)",
     "award": "Học kỳ 1, năm học 2023–2024",
     "semesterGpa": "GPA học kỳ 3.6/4.0",
-    "biography": "Huynh học Kỹ thuật phần mềm tại IUH và có sáu tháng kinh nghiệm trong ngành, từ thực tập sinh đến Frontend Developer tại LaLoSolutions.",
-    "experience": "Huynh đã phát triển tính năng thương mại điện tử bằng Angular và TypeScript, đồng thời xây dựng các ứng dụng với Node.js, REST API và PostgreSQL.",
-    "goal": "Huynh hướng đến vị trí Full Stack Developer, tiếp tục phát triển khả năng xây dựng ứng dụng từ giao diện đến API và cơ sở dữ liệu."
+    "biography": [
+      "Mình là sinh viên ngành Kỹ thuật phần mềm tại Đại học Công nghiệp Thành phố Hồ Chí Minh (IUH), có kinh nghiệm thực tế trong lĩnh vực phát triển ứng dụng web và thương mại điện tử.",
+      "Mình đã làm việc với Angular, TypeScript và REST API trong các dự án thực tế tại LaLoSolutions. Bên cạnh đó, mình cũng phát triển các dự án cá nhân và đồ án nhóm sử dụng nhiều công nghệ frontend, backend và cơ sở dữ liệu khác nhau.",
+      "Thông qua quá trình học tập và làm việc, mình từng bước phát triển khả năng xây dựng ứng dụng web hoàn chỉnh, từ giao diện người dùng đến xử lý nghiệp vụ và quản lý dữ liệu."
+    ],
+    "journeyCopy": [
+      "Quá trình học tập ngành Kỹ thuật phần mềm tại IUH là nền tảng để mình tiếp cận lĩnh vực phát triển phần mềm và xây dựng các ứng dụng web.",
+      "Tại LaLoSolutions, mình bắt đầu với vị trí Frontend Developer Intern và tiếp tục làm việc ở vị trí Frontend Developer. Quá trình này giúp mình có kinh nghiệm tham gia phát triển sản phẩm thực tế, xử lý các bài toán nghiệp vụ và phối hợp với đội ngũ phát triển, kiểm thử.",
+      "Song song với công việc, mình thực hiện các dự án full stack như Electronics Shop Management Website và Seafood Provenance System, mở rộng kinh nghiệm phát triển frontend, backend và tích hợp cơ sở dữ liệu."
+    ],
+    "careerCopy": [
+      "Mình hướng đến vị trí Full Stack Developer, tiếp tục phát triển kiến thức và kỹ năng ở cả frontend lẫn backend.",
+      "Mình mong muốn được tham gia phát triển các sản phẩm phần mềm thực tế, nâng cao khả năng giải quyết vấn đề và tích lũy kinh nghiệm trong quá trình xây dựng, cải thiện và bảo trì ứng dụng."
+    ],
+    "connect": "Mình luôn sẵn sàng kết nối và trao đổi về các dự án phần mềm cũng như những cơ hội nghề nghiệp phù hợp."
   },
   "EXPERIENCE_PAGE": {
     "progression": "Từ Frontend Developer Intern đến Frontend Developer tại LaLoSolutions",
@@ -152,7 +173,7 @@
   "SEO": {
     "descriptions": {
       "home": "Portfolio của Trương Minh Huynh, Full Stack Developer tại Thành phố Hồ Chí Minh. Khám phá kinh nghiệm, dự án và kỹ năng.",
-      "about": "Học vấn, học bổng và định hướng phát triển Full Stack Developer của Trương Minh Huynh.",
+      "about": "Giới thiệu Trương Minh Huynh, hành trình phát triển ứng dụng web và định hướng nghề nghiệp Full Stack Developer.",
       "experience": "Hành trình từ thực tập sinh đến Frontend Developer tại LaLoSolutions.",
       "projects": "Dự án về truy xuất nguồn gốc thủy sản và quản lý cửa hàng linh kiện điện tử.",
       "skills": "Ngôn ngữ lập trình, công nghệ frontend, backend, cơ sở dữ liệu và công cụ phát triển.",

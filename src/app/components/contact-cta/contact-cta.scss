@@ -42,3 +42,31 @@
   .button { padding-inline: .9rem; }
   .button-outline:is(:hover, :focus-visible) { background: var(--tint); border-color: var(--accent-border); }
 }
+
+:host(.about-contact) {
+  .contact-cta {
+    gap: .95rem 1.5rem;
+    padding: clamp(1rem, 2.3vw, 1.6rem);
+    background: linear-gradient(115deg, var(--panel-bg), var(--tint));
+  }
+
+  .cta-copy h2 { max-width: 36ch; font-size: clamp(1.25rem, 1.05rem + .65vw, 1.65rem); text-wrap: balance; }
+  .cta-copy p { margin-top: .45rem; max-width: 54ch; line-height: 1.55; }
+  .cta-actions, .button-row { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+  .button { min-height: 2.75rem; padding: .5rem .75rem; font-size: .85rem; line-height: 1.35; }
+  .button-outline:is(:hover, :focus-visible) { background: var(--tint); border-color: var(--accent-border); color: var(--accent); }
+
+  @media (width > 52rem) {
+    .cta-copy p { text-align: justify; }
+  }
+
+  @include below(64rem) {
+    .contact-cta { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @include below(32rem) {
+    .cta-actions { display: grid; justify-items: stretch; }
+    .button-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .button-primary { grid-column: 1 / -1; }
+  }
+}

@@ -3,7 +3,7 @@
   <div class="cta-copy">
     <h2>{{ text.CONTACT_PAGE.hello }}</h2>
     @if (!compact()) {
-      <p>{{ text.CONTACT_PAGE.contactDescription }}</p>
+      <p>{{ description() ?? text.CONTACT_PAGE.contactDescription }}</p>
     }
   </div>
   <div class="cta-actions">

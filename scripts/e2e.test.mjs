@@ -132,7 +132,7 @@ test('mobile navigation works with keyboard and layouts fit common viewports', a
 
   for (const size of [320, 375, 768, 1024, 1440]) {
     await page.setViewportSize({ width: size, height: 900 });
-    for (const path of ['/vi', '/en/projects', '/vi/du-an/seafood-provenance-system', '/en/contact']) {
+    for (const path of ['/vi', '/vi/gioi-thieu', '/en/about', '/en/projects', '/vi/du-an/seafood-provenance-system', '/en/contact']) {
       await page.goto(origin + path);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, path + ' / ' + size);
       assert.equal(await page.locator('.site-footer a[download]').count(), Number(path === '/vi/du-an/seafood-provenance-system'), path);
@@ -162,6 +162,7 @@ test('header and footer motion follows interaction and reduced-motion preference
 
   const language = header.getByRole('button', { name: 'EN · Site language' });
   await language.press('Enter');
+  await header.locator('#site-languages').waitFor();
   await page.keyboard.press('Tab');
   assert.equal(await page.locator('#site-languages a:focus').getAttribute('hreflang'), 'vi');
   await page.keyboard.press('Escape');
@@ -225,4 +226,46 @@ test('home keeps its sections and aligns project cards at desktop and mobile wid
   const mobileTops = await projects.evaluateAll(cards => cards.map(card => card.getBoundingClientRect().top));
   assert.ok(mobileTops[1] > mobileTops[0]);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+});
+
+test('about keeps its profile readable and animates the timeline on scroll', async t => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 620 }, reducedMotion: 'no-preference' });
+  t.after(() => page.close());
+  await page.goto(origin + '/vi/gioi-thieu');
+  await page.evaluate(() => document.fonts.ready);
+  const name = page.locator('app-about').getByRole('heading', { name: 'Trương Minh Huynh' });
+  const nameLines = () => name.evaluate(element => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    return new Set(Array.from(range.getClientRects(), rect => rect.top)).size;
+  });
+  assert.equal(await nameLines(), 1);
+  const bio = page.locator('.bio-copy');
+  assert.equal(await bio.evaluate(element => getComputedStyle(element).textAlign), 'justify');
+  const identity = page.locator('.bio-identity');
+  const diagram = page.locator('.stack-diagram');
+  const boxes = await Promise.all([identity.boundingBox(), diagram.boundingBox()]);
+  assert.ok(boxes[0].x + boxes[0].width < boxes[1].x);
+
+  const entries = page.locator('.journey-entry');
+  const stageTops = () => entries.evaluateAll(items => items.map(item => item.closest('li').getBoundingClientRect().top));
+  assert.equal(new Set(await stageTops()).size, 1);
+  await entries.last().scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelectorAll('.journey-entry.is-visible').length === 3);
+  const delays = await entries.evaluateAll(elements => elements.map(element => parseFloat(getComputedStyle(element).animationDelay)));
+  assert.ok(delays[0] < delays[1] && delays[1] < delays[2]);
+
+  const heights = await page.locator('.contact-cta a').evaluateAll(links => links.map(link => link.getBoundingClientRect().height));
+  assert.equal(heights.length, 5);
+  assert.ok(heights.every(height => height >= 44));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 375, height: 760 });
+  assert.equal(await nameLines(), 1);
+  assert.equal(await bio.evaluate(element => getComputedStyle(element).textAlign), 'start');
+  const [first, second, third] = await stageTops();
+  assert.ok(first < second && second < third);
+  assert.equal(await entries.first().evaluate(element => getComputedStyle(element).animationName), 'none');
+  const mobileButtons = await page.locator('.contact-cta a').evaluateAll(links => links.map(link => link.getBoundingClientRect().width));
+  assert.ok(mobileButtons[0] > mobileButtons[1]);
+  assert.ok(mobileButtons.slice(1).every(width => Math.abs(width - mobileButtons[1]) < 1));
 });

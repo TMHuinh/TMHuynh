@@ -11,5 +11,6 @@
   <div class="surface-card page-intro">
     <h1>{{ title() }}</h1>
     @if (description(); as intro) { <p class="lede">{{ intro }}</p> }
+    <ng-content />
   </div>
 </header>

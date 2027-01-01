@@ -13,6 +13,7 @@ import { SocialLinks } from '../social-links/social-links';
 })
 export class ContactCta {
   readonly compact = input(false);
+  readonly description = input<string>();
   protected readonly site = inject(SiteService);
   protected readonly profile = profile;
 }

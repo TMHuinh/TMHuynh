@@ -49,6 +49,15 @@
     }
   },
   "ABOUT_PAGE": {
+    "location": "Location",
+    "stack": {
+      "title": "Full Stack Development",
+      "frontend": "Frontend",
+      "backend": "Backend & REST API",
+      "database": "Database"
+    },
+    "journey": "My development journey",
+    "journeyStages": ["Academic foundation", "Hands-on experience", "Project development"],
     "career": "Career direction",
     "education": "Education",
     "scholarship": "Academic scholarship",
@@ -58,9 +67,21 @@
     "educationDates": "2022 – Mar 2027 (expected)",
     "award": "Semester 1, 2023–2024",
     "semesterGpa": "Semester GPA 3.6/4.0",
-    "biography": "Huynh studies Software Engineering at IUH and has six months of industry experience, progressing from intern to Frontend Developer at LaLoSolutions.",
-    "experience": "He built e-commerce features in Angular and TypeScript and developed applications with Node.js, REST APIs and PostgreSQL.",
-    "goal": "Huynh is pursuing a Full Stack Developer role and wants to keep building across the interface, API and database layers."
+    "biography": [
+      "I’m a Software Engineering student at the Industrial University of Ho Chi Minh City (IUH), with hands-on experience in web application development and e-commerce.",
+      "I worked with Angular, TypeScript and REST APIs on projects at LaLoSolutions. I’ve also built personal and group projects using different frontend, backend and database technologies.",
+      "Through my studies and work, I’ve learned to build complete web applications, from designing user interfaces to implementing business logic and managing data."
+    ],
+    "journeyCopy": [
+      "Studying Software Engineering at IUH gave me a foundation in software development and helped me get started building web applications.",
+      "At LaLoSolutions, I started as a Frontend Developer Intern and went on to work as a Frontend Developer. I gained experience building products, solving business problems and collaborating with developers and testers.",
+      "Alongside work, I built full stack projects such as Electronics Shop Management Website and Seafood Provenance System, expanding my experience with frontend and backend development and database integration."
+    ],
+    "careerCopy": [
+      "I’m pursuing a Full Stack Developer role and continuing to build my knowledge and skills in both frontend and backend development.",
+      "I want to contribute to software products, strengthen my problem-solving skills and gain experience building, improving and maintaining applications."
+    ],
+    "connect": "I’m always open to connecting and talking about software projects and relevant career opportunities."
   },
   "EXPERIENCE_PAGE": {
     "progression": "From Frontend Developer Intern to Frontend Developer at LaLoSolutions",
@@ -152,7 +173,7 @@
   "SEO": {
     "descriptions": {
       "home": "Trương Minh Huynh, Full Stack Developer in Ho Chi Minh City. Explore his experience, projects, and skills.",
-      "about": "Education, academic scholarship and career direction of Trương Minh Huynh.",
+      "about": "Meet Trương Minh Huynh, learn about his web development journey and explore his career direction as a Full Stack Developer.",
       "experience": "Career progression from frontend intern to Frontend Developer at LaLoSolutions.",
       "projects": "Full-stack projects in seafood traceability and electronics store management.",
       "skills": "Programming languages, frontend and backend technologies, databases and development tools.",

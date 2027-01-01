@@ -1,36 +1,112 @@
 @let text = site.text();
-<div class="container inner-page">
-  <app-page-heading [title]="text.HEADER.nav.about" />
-  <div class="about-overview">
-    <section class="surface-card biography" aria-labelledby="bio-title">
-      <h2 id="bio-title">{{ profile.name }}</h2>
+@let about = text.ABOUT_PAGE;
+
+<div class="container about-page">
+  <nav class="breadcrumb" [attr.aria-label]="text.COMMON.breadcrumb">
+    <ol>
+      <li><a [routerLink]="site.url('home')">{{ text.HEADER.nav.home }}</a></li>
+      <li aria-current="page">{{ text.HEADER.nav.about }}</li>
+    </ol>
+  </nav>
+
+  <section class="biography" aria-labelledby="bio-title">
+    <div class="bio-identity">
+      <h1 id="bio-title">{{ profile.name.slice(0, nameBreak + 1) }}<span>{{ profile.name.slice(nameBreak + 1) }}</span></h1>
       <p class="bio-role">{{ profile.role }}</p>
-      <div class="bio-copy">
-        <p>{{ text.ABOUT_PAGE.biography }}</p>
-        <p>{{ text.ABOUT_PAGE.experience }}</p>
+      <div class="about-copy bio-copy">
+        @for (paragraph of about.biography; track paragraph) {
+          <p>{{ paragraph }}</p>
+        }
       </div>
-      <p class="caption bio-location">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.25"/></svg>
-        {{ text.COMMON.location }}
-      </p>
-    </section>
-    <section class="surface-card direction" aria-labelledby="direction-title">
-      <span class="icon-tile">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>
-      </span>
-      <h2 id="direction-title">{{ text.ABOUT_PAGE.career }}</h2>
-      <p>{{ text.ABOUT_PAGE.goal }}</p>
-    </section>
-  </div>
+    </div>
 
-  <section class="about-section" aria-labelledby="about-education">
-    <h2 id="about-education" class="section-heading">{{ text.ABOUT_PAGE.education }}</h2>
-    <app-education-cards />
+    <aside class="surface-card stack-diagram" aria-labelledby="stack-title">
+      <h2 id="stack-title">{{ about.stack.title }}</h2>
+      <ol class="stack-layers" role="list">
+        @for (layer of stack; track layer.id) {
+          <li class="surface-card stack-layer">
+            <span class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                @switch (layer.id) {
+                  @case ('frontend') { <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/> }
+                  @case ('backend') { <rect x="2" y="4" width="20" height="6" rx="1"/><rect x="2" y="14" width="20" height="6" rx="1"/><path d="M6 7h.01M6 17h.01"/> }
+                  @case ('database') { <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/> }
+                }
+              </svg>
+            </span>
+            <div>
+              <strong>{{ about.stack[layer.id] }}</strong>
+              <p>{{ layer.technologies }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </aside>
   </section>
 
-  <section class="about-section" aria-labelledby="about-skills">
-    <h2 id="about-skills" class="section-heading">{{ text.HOME.skillsAndLanguages }}</h2>
-    <app-skill-groups [headingLevel]="3" [personalOnly]="true" />
+  <section class="journey" aria-labelledby="journey-title">
+    <h2 id="journey-title">{{ about.journey }}</h2>
+    <ol class="journey-list" role="list">
+      @for (paragraph of about.journeyCopy; track paragraph) {
+        @let parts = emphasize(paragraph, journeyEmphasis[$index]);
+        <li>
+          <div class="journey-entry" data-about-reveal>
+            <span class="icon-tile journey-marker" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                @switch ($index) {
+                  @case (0) { <path d="m3 9 9-4 9 4-9 4-9-4Zm4 2v5c3 2.7 7 2.7 10 0v-5m4-2v6"/> }
+                  @case (1) { <rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m-13 5a24 24 0 0 0 18 0m-9 1v2"/> }
+                  @default { <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-13-4 16"/> }
+                }
+              </svg>
+            </span>
+            <div class="journey-copy">
+              <h3>{{ about.journeyStages[$index] }}</h3>
+              <p class="about-copy">{{ parts[0] }}@if (parts[1]) {<strong>{{ parts[1] }}</strong>}{{ parts[2] }}</p>
+            </div>
+          </div>
+        </li>
+      }
+    </ol>
   </section>
-  <app-contact-cta />
+
+  <section class="direction" aria-labelledby="direction-title" data-about-reveal>
+    <h2 id="direction-title">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/></svg>
+      {{ about.career }}
+    </h2>
+    <div class="about-copy career-copy">
+      @for (paragraph of about.careerCopy; track paragraph) {
+        @let parts = emphasize(paragraph, profile.role);
+        <p>{{ parts[0] }}@if (parts[1]) {<strong>{{ parts[1] }}</strong>}{{ parts[2] }}</p>
+      }
+    </div>
+  </section>
+
+  <section class="contact-cta" aria-labelledby="about-contact-title" data-about-reveal>
+    <div class="contact-copy">
+      <h2 id="about-contact-title">{{ text.CONTACT_PAGE.hello }}</h2>
+      <p class="about-copy">{{ about.connect }}</p>
+    </div>
+    <div class="button-row contact-actions">
+      <a class="button button-primary" [routerLink]="site.url('contact')">
+        <ng-container [ngTemplateOutlet]="mailIcon" />
+        {{ text.CONTACT_PAGE.action }}
+      </a>
+      <a class="button button-outline" [href]="'mailto:' + profile.email">
+        <ng-container [ngTemplateOutlet]="mailIcon" />
+        {{ text.CONTACT_PAGE.sendEmail }}
+      </a>
+      <a class="button button-outline" [href]="profile.resume" download>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>
+        {{ text.COMMON.resume }}
+      </a>
+      <a class="button button-outline" [href]="profile.github">GitHub</a>
+      <a class="button button-outline" [href]="profile.linkedin">LinkedIn</a>
+    </div>
+  </section>
 </div>
+
+<ng-template #mailIcon>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+</ng-template>
