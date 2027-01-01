@@ -9,7 +9,7 @@ describe('SocialLinks', () => {
     await fixture.whenStable();
     const element: HTMLElement = fixture.nativeElement;
 
-    expect(element.querySelector('a[href^="https://github.com/"]')?.textContent).toBe('GitHub');
-    expect(element.querySelector('a[href^="https://www.linkedin.com/"]')?.textContent).toBe('LinkedIn');
+    expect(element.querySelector('a[href^="https://github.com/"]')?.textContent?.trim()).toBe('GitHub');
+    expect(element.querySelector('a[href^="https://www.linkedin.com/"]')?.textContent?.trim()).toBe('LinkedIn');
   });
 });

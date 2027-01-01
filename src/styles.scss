@@ -27,7 +27,7 @@ h5, h6 { font-size: var(--caption-size); }
 p { color: var(--muted); }
 
 @include below($tablet) {
-  :root { --header-height: 4rem; }
+  :root { --header-height: 5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

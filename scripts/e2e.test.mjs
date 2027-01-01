@@ -81,13 +81,14 @@ test('language, theme, refresh, email, downloads and 404 work in Chromium', asyn
   page.on('pageerror', error => failures.push(error.message));
   page.on('request', request => { if (!request.url().startsWith(origin)) remote.push(request.url()); });
   await page.goto(origin + '/en/projects/seafood-provenance-system?source=test#content');
+  await page.getByRole('button', { name: 'EN · Site language' }).click();
   await page.getByRole('link', { name: 'Switch to Vietnamese' }).click();
   await page.waitForURL('**/vi/du-an/seafood-provenance-system?source=test#content');
   assert.match(await page.title(), /Seafood Provenance System/);
   assert.equal(await page.locator('html').getAttribute('lang'), 'vi');
   assert.equal(await page.locator('meta[property="og:locale"]').getAttribute('content'), 'vi_VN');
   await page.getByRole('heading', { name: 'Đóng góp cá nhân' }).waitFor();
-  await page.getByRole('button', { name: 'Đổi chế độ sáng hoặc tối' }).click();
+  await page.getByRole('button', { name: 'Chế độ tối' }).click();
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
   await page.reload();
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
@@ -95,7 +96,7 @@ test('language, theme, refresh, email, downloads and 404 work in Chromium', asyn
   await page.waitForURL('**/vi/lien-he');
   await page.getByRole('button', { name: 'Sao chép email' }).click();
   await page.getByText('Đã sao chép địa chỉ email.').waitFor();
-  const email = await page.getByRole('link', { name: '@gmail.com', exact: false }).getAttribute('href');
+  const email = await page.locator('.contact-email a[href^="mailto:"]').getAttribute('href');
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), email.slice('mailto:'.length));
   const download = page.waitForEvent('download');
   await page.getByRole('link', { name: 'Tải CV' }).click();
@@ -116,23 +117,25 @@ test('mobile navigation works with keyboard and layouts fit common viewports', a
   const page = await browser.newPage({ viewport: { width: 375, height: 760 }, reducedMotion: 'reduce' });
   await page.goto(origin + '/vi', { waitUntil: 'networkidle' });
   const menu = page.getByRole('button', { name: 'Menu' });
+  const navigation = page.locator('#site-navigation');
   await menu.focus();
   await page.keyboard.press('Enter');
-  await page.getByRole('navigation', { name: 'Điều hướng chính' }).waitFor();
-  await menu.press('Escape');
-  await page.getByRole('navigation', { name: '?i?u h??ng ch?nh' }).waitFor({ state: 'hidden' });
-  await page.locator('.menu-trigger[aria-expanded="false"]').waitFor();
+  await navigation.waitFor();
+  await page.keyboard.press('Escape');
+  await navigation.waitFor({ state: 'hidden' });
+  assert.equal(await menu.getAttribute('aria-expanded'), 'false');
   await page.keyboard.press('Enter');
-  await page.getByRole('navigation', { name: 'Điều hướng chính' }).getByRole('link', { name: 'Dự án' }).click();
+  await navigation.getByRole('link', { name: 'Dự án' }).click();
   await page.waitForURL('**/vi/du-an');
-  await page.getByRole('navigation', { name: '?i?u h??ng ch?nh' }).waitFor({ state: 'hidden' });
-  await page.locator('.menu-trigger[aria-expanded="false"]').waitFor();
+  await navigation.waitFor({ state: 'hidden' });
+  assert.equal(await menu.getAttribute('aria-expanded'), 'false');
 
   for (const size of [320, 375, 768, 1024, 1440]) {
     await page.setViewportSize({ width: size, height: 900 });
     for (const path of ['/vi', '/en/projects', '/vi/du-an/seafood-provenance-system', '/en/contact']) {
       await page.goto(origin + path);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, path + ' / ' + size);
+      assert.equal(await page.locator('.site-footer a[download]').count(), Number(path === '/vi/du-an/seafood-provenance-system'), path);
     }
   }
   const cards = page.getByRole('article');
@@ -141,4 +144,50 @@ test('mobile navigation works with keyboard and layouts fit common viewports', a
   assert.equal(await cards.getByRole('link', { name: 'Live Demo' }).count(), 2);
   assert.equal(await cards.getByRole('link', { name: /GitHub/ }).count(), 3);
   await page.close();
+});
+
+test('header and footer motion follows interaction and reduced-motion preference', async t => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
+  t.after(() => page.close());
+  await page.goto(origin + '/en/about');
+  const header = page.locator('.site-header');
+  const navigation = header.locator('.site-nav');
+  assert.match(await header.evaluate(el => getComputedStyle(el).animationName), /header-in/);
+  await navigation.locator('a[aria-current="page"]').waitFor();
+  await navigation.and(page.locator('.has-indicator')).waitFor();
+  const marker = await navigation.evaluate(el => el.style.getPropertyValue('--indicator-x'));
+  await navigation.getByRole('link', { name: 'Skills' }).click();
+  await page.waitForURL('**/en/skills');
+  await page.waitForFunction(previous => document.querySelector('.site-nav').style.getPropertyValue('--indicator-x') !== previous, marker);
+
+  const language = header.getByRole('button', { name: 'EN · Site language' });
+  await language.press('Enter');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.locator('#site-languages a:focus').getAttribute('hreflang'), 'vi');
+  await page.keyboard.press('Escape');
+  await page.locator('#site-languages').waitFor({ state: 'hidden' });
+  assert.equal(await language.evaluate(el => el === document.activeElement), true);
+
+  const footer = page.locator('.site-footer');
+  await footer.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => Array.from(document.querySelectorAll('.footer-column')).every(el => el.classList.contains('is-revealed')));
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('.site-header')).backdropFilter === 'blur(16px)');
+  const delays = await footer.locator('.footer-column').evaluateAll(columns => columns.map(el => parseFloat(getComputedStyle(el).animationDelay)));
+  assert.ok(delays[0] < delays[1] && delays[1] < delays[2]);
+
+  await page.setViewportSize({ width: 375, height: 760 });
+  await page.goto(origin + '/vi/du-an');
+  const hamburger = header.getByRole('button', { name: 'Menu' });
+  await hamburger.click();
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('.site-nav')).opacity === '1');
+  assert.notEqual(await hamburger.locator('path').first().evaluate(el => getComputedStyle(el).transform), 'none');
+  const arrow = await navigation.locator('a[aria-current="page"]').evaluate(el => new DOMMatrixReadOnly(getComputedStyle(el, '::after').transform).b);
+  assert.ok(arrow > .6);
+  await page.keyboard.press('Escape');
+  await navigation.waitFor({ state: 'hidden' });
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await hamburger.click();
+  assert.equal(await header.evaluate(el => getComputedStyle(el).animationName), 'none');
+  assert.equal(await navigation.locator('a').first().evaluate(el => getComputedStyle(el).animationName), 'none');
 });

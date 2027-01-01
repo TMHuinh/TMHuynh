@@ -1,30 +1,49 @@
 @let labels = site.text().HEADER;
+@let marker = indicator();
+@let navigationOpen = openMenu() === 'navigation';
+@let languageOpen = openMenu() === 'language';
 <header class="site-header" [class.is-scrolled]="scrolled()" (keydown.escape)="closeMenu()">
   <div class="container header-inner">
     <a id="site-home" class="brand" [routerLink]="site.url('home')">
-      <img src="/assets/brand/tmh-code-wordmark.svg" width="940" height="300" [alt]="'TMH Code · ' + labels.nav.home">
+      <picture>
+        <source media="(width <= 23rem)" srcset="/assets/brand/tmh-code-logo.svg" width="1024" height="1024">
+        <img src="/assets/brand/tmh-code-wordmark.svg" width="940" height="300" [alt]="'TMH Code · ' + labels.nav.home">
+      </picture>
     </a>
-    <nav #navigationMenu id="site-navigation" class="site-nav" [class.is-open]="open()" [attr.aria-label]="labels.primaryNav">
-      @for (item of navigation; track item) {
+    <nav #navigationMenu id="site-navigation" class="site-nav" [class.is-open]="navigationOpen"
+      [class.has-indicator]="marker.visible" [style.--indicator-x.px]="marker.x" [style.--indicator-scale]="marker.scale"
+      [attr.inert]="mobile() && !navigationOpen ? '' : null" [attr.aria-label]="labels.primaryNav">
+      @for (item of navigation; track item; let index = $index) {
         @if (item === 'education') {
           <a [routerLink]="site.url('home')" fragment="education" routerLinkActive="active"
             [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', fragment: 'exact', matrixParams: 'ignored' }"
+            [style.--item-index]="index" (isActiveChange)="scheduleIndicator()"
             ariaCurrentWhenActive="location">{{ site.text().ABOUT_PAGE.education }}</a>
         } @else {
           <a [routerLink]="site.url(item)" routerLinkActive="active" ariaCurrentWhenActive="page"
+            [style.--item-index]="index" (isActiveChange)="scheduleIndicator()"
             [routerLinkActiveOptions]="{ paths: item === 'projects' ? 'subset' : 'exact', queryParams: 'ignored', fragment: 'ignored', matrixParams: 'ignored' }">{{ labels.nav[item] }}</a>
         }
       }
     </nav>
     <div class="header-actions">
-      <div class="languages" role="group" [attr.aria-label]="labels.languageOptions" [class.is-english]="site.language() === 'en'">
-        @for (language of languages; track language) {
-          @let selected = language === site.language();
-          <a class="language" [routerLink]="site.localizedUrl(language)" [class.current]="selected"
-            [attr.hreflang]="language" [attr.aria-current]="selected ? 'true' : null"
-            [attr.aria-label]="selected ? null : language.toUpperCase() + ' · ' + labels.language"
-            queryParamsHandling="preserve" [preserveFragment]="true">{{ language.toUpperCase() }}</a>
-        }
+      <div class="languages" #languagePicker>
+        <button #languageButton class="language-trigger" type="button" (click)="toggleLanguages()"
+          [attr.aria-label]="site.language().toUpperCase() + ' · ' + labels.languageOptions"
+          [attr.aria-expanded]="languageOpen" aria-controls="site-languages">
+          {{ site.language().toUpperCase() }}
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div id="site-languages" class="language-options" [class.is-open]="languageOpen"
+          [attr.inert]="languageOpen ? null : ''" role="group" [attr.aria-label]="labels.languageOptions">
+          @for (language of languages; track language) {
+            @let selected = language === site.language();
+            <a class="language" [routerLink]="site.localizedUrl(language)" [class.current]="selected"
+              [attr.hreflang]="language" [attr.aria-current]="selected ? 'true' : null"
+              [attr.aria-label]="selected ? null : language.toUpperCase() + ' · ' + labels.language"
+              queryParamsHandling="preserve" [preserveFragment]="true">{{ language.toUpperCase() }}</a>
+          }
+        </div>
       </div>
       <button class="icon-button theme-toggle" type="button" (click)="toggleTheme()"
         [attr.aria-label]="labels.theme" [attr.aria-pressed]="dark()" [attr.title]="labels.theme">
@@ -32,11 +51,12 @@
         <svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 15A8 8 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></svg>
       </button>
       <button #menu class="icon-button menu-trigger" type="button" (click)="toggleMenu()"
-        [attr.aria-expanded]="open()" aria-controls="site-navigation" [attr.aria-label]="labels.menu">
+        [attr.aria-expanded]="navigationOpen" aria-controls="site-navigation" [attr.aria-label]="labels.menu">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
           <path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>
         </svg>
       </button>
     </div>
   </div>
+  <div class="scroll-track" aria-hidden="true"><span [style.--scroll-progress]="progress()"></span></div>
 </header>

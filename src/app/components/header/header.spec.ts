@@ -9,7 +9,7 @@ describe('Header', () => {
     await fixture.whenStable();
     const element: HTMLElement = fixture.nativeElement;
 
-    const menu = element.querySelector<HTMLButtonElement>('button[aria-controls]')!;
+    const menu = element.querySelector<HTMLButtonElement>('button[aria-controls="site-navigation"]')!;
     expect(menu.getAttribute('aria-expanded')).toBe('false');
     menu.click();
     await fixture.whenStable();
