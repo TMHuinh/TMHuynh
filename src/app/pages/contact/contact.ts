@@ -1,19 +1,19 @@
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { profile } from '../../core/profile';
 import { SiteService } from '../../services/site.service';
-import { PageHeading } from '../../components/page-heading/page-heading';
-import { SocialLinks } from '../../components/social-links/social-links';
 
 @Component({
   selector: 'app-contact',
-  imports: [PageHeading, SocialLinks],
+  imports: [RouterLink],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Contact {
   protected readonly profile = profile;
+  protected readonly socialPlatforms = ['github', 'linkedin'] as const;
   protected readonly site = inject(SiteService);
   protected readonly status = signal<'copying' | 'copied' | 'copyError' | null>(null);
   private readonly document = inject(DOCUMENT);
