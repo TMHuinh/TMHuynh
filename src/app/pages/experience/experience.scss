@@ -1,1 +1,160 @@
-:host { display: block; }
+@use 'mixins' as *;
+
+:host {
+  --experience-section-gap: clamp(1.75rem, 3.4vw, 3rem);
+  display: block;
+  line-height: 1.6;
+}
+
+.experience-page { padding-block: .75rem var(--experience-section-gap); }
+.page-intro { margin-block-end: clamp(1.125rem, 2.5vw, 1.75rem); }
+.page-intro h1 { font-size: clamp(1.75rem, 1.5rem + 1.4vw, 2.5rem); letter-spacing: -.045em; }
+
+.breadcrumb { margin-block-end: .5rem; color: var(--muted); font-size: var(--caption-size); }
+.breadcrumb ol { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; list-style: none; }
+.breadcrumb a { display: inline-flex; align-items: center; min-block-size: 2.75rem; text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb [aria-current] { display: flex; align-items: center; gap: .75rem; color: var(--ink); font-weight: 600; }
+.breadcrumb [aria-current]::before {
+  content: '';
+  inline-size: .35rem;
+  aspect-ratio: 1;
+  border: solid var(--muted);
+  border-width: 1px 1px 0 0;
+  rotate: 45deg;
+}
+
+.employer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: 'icon title' 'icon summary';
+  align-items: start;
+  column-gap: clamp(.75rem, 2vw, 1.25rem);
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border-color: var(--accent-border);
+  background: var(--tint);
+}
+
+.employer .icon-tile { grid-area: icon; border-color: var(--accent-border); }
+.employer h2 { grid-area: title; font-size: clamp(1.125rem, 1rem + .55vw, 1.4rem); }
+.employer p { grid-area: summary; }
+.employer a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-block-size: 2.75rem;
+  text-decoration-color: var(--rule);
+}
+.employer a:hover { text-decoration-color: currentColor; }
+.employer a svg { color: var(--accent); flex: none; }
+.employer p, .role-summary { max-inline-size: 74ch; text-wrap: pretty; }
+
+.timeline {
+  --timeline-gap: clamp(1rem, 2.5vw, 1.75rem);
+  --timeline-inset: clamp(1.25rem, 3vw, 2.5rem);
+  --role-padding: clamp(1rem, 2.5vw, 1.75rem);
+  --marker-offset: calc(var(--role-padding) + .8rem);
+  display: grid;
+  gap: var(--timeline-gap);
+  margin-block-start: var(--timeline-gap);
+  margin-inline-start: .5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline-item { position: relative; min-inline-size: 0; padding-inline-start: var(--timeline-inset); }
+.timeline-item::before, .timeline-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: var(--marker-offset);
+}
+
+.timeline-item::before {
+  z-index: 1;
+  inline-size: .625rem;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.timeline-item:last-child::before { background: var(--accent); }
+.timeline-item:not(:last-child)::after {
+  inset-block-end: calc(-1 * (var(--timeline-gap) + var(--marker-offset)));
+  border-inline-start: 1px solid var(--accent-border);
+}
+
+.role-card { padding: var(--role-padding); box-shadow: var(--shadow); }
+.role-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; }
+.role-heading h3 { font-size: var(--card-title-size); font-weight: 680; text-wrap: pretty; }
+.role-date {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .2rem .5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel-bg);
+  font-size: var(--caption-size);
+  font-variant-numeric: tabular-nums;
+}
+.role-date svg { flex: none; color: var(--accent); }
+.role-summary { margin-block-start: .75rem; }
+
+.work-groups { display: grid; gap: var(--grid-gap); margin-block: var(--grid-gap); }
+.work-group, .role-tools { padding-block-start: .875rem; border-block-start: 1px solid var(--line); }
+.work-group h4, .role-tools h4 { margin-block-end: .5rem; font-weight: 650; text-wrap: pretty; }
+.work-group .bullet-list { padding-inline-start: 1rem; }
+.work-group li + li { margin-block-start: .35rem; }
+.work-group li::marker { color: var(--accent); }
+.role-tools h4 { font-size: var(--caption-size); }
+.role-tools app-tags { display: block; }
+
+.contact-cta {
+  display: grid;
+  align-items: center;
+  gap: 1rem clamp(1.5rem, 4vw, 3.75rem);
+  margin-block-start: var(--experience-section-gap);
+  padding-block-start: var(--experience-section-gap);
+  border-block-start: 1px solid var(--line);
+  font-size: clamp(1rem, .92rem + .2vw, 1.0625rem);
+  line-height: 1.65;
+}
+.contact-copy h2 { max-inline-size: 26ch; font-size: clamp(1.35rem, 1.15rem + .55vw, 1.8rem); }
+.contact-copy p { max-inline-size: 52ch; margin-block-start: .65rem; }
+.contact-actions { gap: .625rem; align-items: stretch; inline-size: min(100%, 24rem); }
+.contact-actions .button { flex: 1 1 30%; min-inline-size: 0; padding-inline: .55rem; }
+.contact-actions .button-primary { flex-basis: 55%; }
+.contact-actions .button:nth-child(2) { flex-basis: 36%; }
+.contact-actions .button-outline { background: var(--panel-bg); }
+.contact-actions .button-outline:is(:hover, :focus-visible) { background: var(--tint); border-color: var(--accent-border); color: var(--accent-hover); }
+
+@include below(32rem) {
+  .employer { grid-template-areas: 'icon title' 'summary summary'; row-gap: .5rem; }
+  .contact-actions .button { flex-basis: 45%; }
+  .contact-actions .button-primary { flex-basis: 100%; }
+  .contact-actions .button:nth-child(2) { flex-basis: 45%; }
+}
+
+@media (width > 48rem) {
+  .work-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (width > 52rem) {
+  .contact-cta { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
+  .contact-actions { justify-self: end; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-intro, .employer, [data-experience-reveal].is-visible {
+    --reveal-opacity: .9;
+    --reveal-distance: .375rem;
+    animation: reveal var(--motion-reveal) var(--ease-out) both;
+  }
+
+  .employer { animation-delay: var(--motion-stagger); }
+  :is(.page-intro, .employer, [data-experience-reveal]):focus-within { animation: none; }
+}

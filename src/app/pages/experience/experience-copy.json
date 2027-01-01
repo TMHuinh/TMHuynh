@@ -1,0 +1,144 @@
+{
+  "vi": {
+    "title": "Kinh nghiệm làm việc",
+    "progression": "Quá trình tham gia phát triển và hoàn thiện các ứng dụng web thương mại điện tử, từ vị trí thực tập sinh đến Frontend Developer.",
+    "tools": "Công nghệ và công cụ",
+    "roles": {
+      "developer": {
+        "summary": "Tiếp tục phát triển và cải thiện các tính năng thương mại điện tử, tập trung vào nghiệp vụ mua hàng, tùy chỉnh sản phẩm, trải nghiệm người dùng và tích hợp API.",
+        "groups": [
+          {
+            "title": "Tính năng thương mại điện tử và tích hợp API",
+            "tasks": [
+              "Phát triển tính năng sản phẩm giới hạn, thanh toán và đặt cọc đơn đặt trước.",
+              "Tích hợp bộ lọc dựa trên API, phân trang đánh giá phía máy chủ và danh mục nhà cung cấp."
+            ]
+          },
+          {
+            "title": "Điều hướng và hiển thị thương hiệu",
+            "tasks": [
+              "Cải thiện điều hướng danh mục đa cấp, mega-menu, thanh điều hướng và giao diện bộ lọc trên desktop, mobile.",
+              "Phát triển slider thương hiệu nổi bật, hiển thị logo khi cuộn trang và tích hợp logo đối tác thanh toán, vận chuyển."
+            ]
+          },
+          {
+            "title": "Tùy chỉnh sản phẩm và xử lý đơn hàng",
+            "tasks": [
+              "Cải thiện quy trình tùy chỉnh sản phẩm, xử lý phương thức in/thêu, ảnh nền biến thể và các trường hợp hiển thị đặc thù theo loại sản phẩm.",
+              "Cải thiện luồng đo thông số, hướng dẫn hoàn tất đơn hàng, xử lý thanh toán đơn hàng miễn phí và giao diện chi tiết đơn hàng."
+            ]
+          },
+          {
+            "title": "Phân tích và tích hợp mã nguồn",
+            "tasks": [
+              "Kích hoạt Google Analytics trên môi trường Production và tham gia tích hợp mã nguồn giữa các môi trường TEST, UAT."
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "summary": "Tham gia phát triển và bảo trì nền tảng thương mại điện tử hỗ trợ cá nhân hóa sản phẩm bằng Angular và TypeScript.",
+        "groups": [
+          {
+            "title": "Phát triển tính năng",
+            "tasks": [
+              "Phát triển tính năng đánh giá sản phẩm, chấm điểm sao, giao diện phản hồi của quản trị viên và bộ lọc đánh giá.",
+              "Xây dựng chức năng chia sẻ mạng xã hội, xóa hình ảnh thiết kế đã tải lên và đặt lại mật khẩu."
+            ]
+          },
+          {
+            "title": "Nghiệp vụ mua hàng và giao diện sản phẩm",
+            "tasks": [
+              "Khắc phục lỗi tính giá giỏ hàng, gọi API thanh toán, đồng bộ trạng thái sản phẩm và luồng nhập địa chỉ đặt hàng.",
+              "Tái cấu trúc giao diện chi tiết sản phẩm, xây dựng bảng kích thước động, bổ sung nhãn tùy chỉnh và cải thiện bộ lọc."
+            ]
+          },
+          {
+            "title": "Khả năng tương thích, SEO và điều hướng",
+            "tasks": [
+              "Cải thiện giao diện trên desktop, mobile, iPad và xử lý các lỗi tương thích Safari/iOS.",
+              "Bổ sung Metadata, Title, nội dung đa ngôn ngữ và cải thiện điều hướng người dùng."
+            ]
+          },
+          {
+            "title": "Quản lý mã nguồn và phối hợp QA",
+            "tasks": [
+              "Quản lý mã nguồn, tạo Pull Request, tích hợp mã nguồn giữa các môi trường và phối hợp với đội ngũ QA."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "en": {
+    "title": "Work experience",
+    "progression": "Contributed to building and improving e-commerce web applications, progressing from Frontend Developer Intern to Frontend Developer.",
+    "tools": "Technologies and tools",
+    "roles": {
+      "developer": {
+        "summary": "Continued developing and improving e-commerce features, with a focus on purchasing workflows, product customization, user experience and API integration.",
+        "groups": [
+          {
+            "title": "E-commerce features and API integration",
+            "tasks": [
+              "Developed features for limited products, checkout and pre-order deposits.",
+              "Integrated API-driven filters, server-side review pagination and a vendor directory."
+            ]
+          },
+          {
+            "title": "Navigation and brand visibility",
+            "tasks": [
+              "Improved nested category navigation, the mega menu, the navigation bar and filter interfaces on desktop and mobile.",
+              "Developed a featured-brand slider, displayed logos on scroll and integrated logos for payment and shipping partners."
+            ]
+          },
+          {
+            "title": "Product customization and order handling",
+            "tasks": [
+              "Improved product customization workflows and handled printing and embroidery options, variant backgrounds and product-specific display cases.",
+              "Improved the measurement workflow, order completion guidance, checkout for free orders and the order details interface."
+            ]
+          },
+          {
+            "title": "Analytics and code integration",
+            "tasks": [
+              "Enabled Google Analytics in production and helped integrate code between the TEST and UAT environments."
+            ]
+          }
+        ]
+      },
+      "intern": {
+        "summary": "Contributed to developing and maintaining an e-commerce platform that supports product personalization using Angular and TypeScript.",
+        "groups": [
+          {
+            "title": "Feature development",
+            "tasks": [
+              "Developed product reviews, star ratings, an interface for administrators to respond to reviews and review filters.",
+              "Built social sharing, deletion of uploaded design images and password reset features."
+            ]
+          },
+          {
+            "title": "Purchasing workflows and product interfaces",
+            "tasks": [
+              "Fixed issues with cart price calculations, checkout API calls, product state synchronization and the order address entry flow.",
+              "Refactored the product details interface, built dynamic size charts, added custom badges and improved filters."
+            ]
+          },
+          {
+            "title": "Compatibility, SEO and navigation",
+            "tasks": [
+              "Improved interfaces on desktop, mobile and iPad, and fixed Safari/iOS compatibility issues.",
+              "Added metadata, page titles and multilingual content, and improved user navigation."
+            ]
+          },
+          {
+            "title": "Version control and QA collaboration",
+            "tasks": [
+              "Managed source code, opened pull requests, integrated code across environments and collaborated with QA."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -31,15 +31,15 @@
     "skillsAndLanguages": "Skills & Languages",
     "experiencePoints": {
       "developer": [
-        "Built e-commerce features for product customization, checkout and pre-order deposits.",
-        "Integrated APIs and improved filtering, search, pagination and multilingual interfaces.",
-        "Improved responsive layouts and SEO, and refactored components to simplify maintenance.",
-        "Managed source code in Azure DevOps and built tools to support testing."
+        "Developed features for limited products, checkout and pre-order deposits.",
+        "Integrated API-driven filters, server-side review pagination and a vendor directory.",
+        "Improved product customization workflows, navigation and filter interfaces on desktop and mobile.",
+        "Enabled Google Analytics in production and helped integrate code between TEST and UAT."
       ],
       "intern": [
         "Built e-commerce interfaces with Angular and TypeScript.",
-        "Integrated REST APIs for cart and checkout workflows and synchronized application state.",
-        "Implemented search, product customization, social sharing and password reset.",
+        "Fixed issues with cart price calculations, checkout API calls and product state synchronization.",
+        "Developed product reviews, social sharing and password reset features.",
         "Improved responsive layouts and Safari/iOS compatibility."
       ]
     },
@@ -89,16 +89,16 @@
       "developer": {
         "title": "Frontend Developer",
         "points": [
-          "Built Angular and TypeScript features for limited-product pages, checkout and pre-order deposits.",
+          "Developed features for limited products, checkout and pre-order deposits.",
           "Implemented API-driven filters, server-side review pagination and a vendor directory.",
-          "Improved product customization workflows, mobile navigation and multilingual UI."
+          "Improved product customization workflows and navigation on desktop and mobile."
         ]
       },
       "intern": {
         "title": "Frontend Developer Intern",
         "points": [
-          "Developed Angular and TypeScript interfaces and integrated e-commerce REST APIs.",
-          "Fixed cart pricing, checkout API calls and component state synchronization.",
+          "Contributed to developing and maintaining an e-commerce platform that supports product personalization using Angular and TypeScript.",
+          "Fixed issues with cart price calculations, checkout API calls and product state synchronization.",
           "Implemented password reset and social sharing, and improved Safari/iOS responsiveness."
         ]
       }

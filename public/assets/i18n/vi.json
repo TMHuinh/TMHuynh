@@ -31,15 +31,15 @@
     "skillsAndLanguages": "Kỹ năng & Ngoại ngữ",
     "experiencePoints": {
       "developer": [
-        "Phát triển tính năng thương mại điện tử cho tùy chỉnh sản phẩm, thanh toán và đặt cọc đơn đặt trước.",
-        "Tích hợp API, cải thiện bộ lọc, tìm kiếm, phân trang và giao diện đa ngôn ngữ.",
-        "Tối ưu giao diện responsive và SEO, tái cấu trúc component để dễ bảo trì.",
-        "Quản lý mã nguồn trên Azure DevOps và xây dựng công cụ hỗ trợ kiểm thử."
+        "Phát triển tính năng sản phẩm giới hạn, thanh toán và đặt cọc đơn đặt trước.",
+        "Tích hợp bộ lọc dựa trên API, phân trang đánh giá phía máy chủ và danh mục nhà cung cấp.",
+        "Cải thiện quy trình tùy chỉnh sản phẩm, điều hướng và giao diện bộ lọc trên desktop, mobile.",
+        "Kích hoạt Google Analytics trên Production và tham gia tích hợp mã nguồn giữa TEST, UAT."
       ],
       "intern": [
         "Phát triển giao diện thương mại điện tử bằng Angular và TypeScript.",
-        "Tích hợp REST API cho giỏ hàng và thanh toán, đồng bộ trạng thái ứng dụng.",
-        "Triển khai tìm kiếm, tùy chỉnh sản phẩm, chia sẻ mạng xã hội và đặt lại mật khẩu.",
+        "Khắc phục lỗi tính giá giỏ hàng, gọi API thanh toán và đồng bộ trạng thái sản phẩm.",
+        "Phát triển tính năng đánh giá sản phẩm, chia sẻ mạng xã hội và đặt lại mật khẩu.",
         "Cải thiện giao diện responsive và khả năng tương thích Safari/iOS."
       ]
     },
@@ -89,16 +89,16 @@
       "developer": {
         "title": "Frontend Developer",
         "points": [
-          "Phát triển tính năng Angular và TypeScript cho trang sản phẩm giới hạn, thanh toán và đặt cọc đơn đặt trước.",
+          "Phát triển tính năng sản phẩm giới hạn, thanh toán và đặt cọc đơn đặt trước.",
           "Triển khai bộ lọc dựa trên API, phân trang đánh giá phía máy chủ và danh mục nhà cung cấp.",
-          "Cải thiện luồng tùy chỉnh sản phẩm, điều hướng di động và giao diện đa ngôn ngữ."
+          "Cải thiện luồng tùy chỉnh sản phẩm và điều hướng trên desktop, mobile."
         ]
       },
       "intern": {
         "title": "Frontend Developer Intern",
         "points": [
-          "Phát triển giao diện thương mại điện tử với Angular và TypeScript, tích hợp REST API.",
-          "Sửa lỗi tính giá giỏ hàng, gọi API thanh toán và đồng bộ trạng thái component.",
+          "Tham gia phát triển và bảo trì nền tảng thương mại điện tử hỗ trợ cá nhân hóa sản phẩm bằng Angular và TypeScript.",
+          "Khắc phục lỗi tính giá giỏ hàng, gọi API thanh toán và đồng bộ trạng thái sản phẩm.",
           "Triển khai đặt lại mật khẩu, chia sẻ lên mạng xã hội và cải thiện giao diện trên Safari/iOS."
         ]
       }

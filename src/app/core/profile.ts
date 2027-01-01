@@ -12,7 +12,7 @@ export const profile = {
 
 export const experience = [
   { id: 'developer', from: '2026-08', to: '2026-11', stack: ['Angular', 'TypeScript', 'REST APIs', 'i18n'] },
-  { id: 'intern', from: '2026-05', to: '2026-08', stack: ['Angular', 'TypeScript', 'REST APIs', 'Safari / iOS'] },
+  { id: 'intern', from: '2026-05', to: '2026-08', stack: ['Angular', 'TypeScript', 'REST APIs', 'HTML'] },
 ] as const;
 
 export const skills = {
